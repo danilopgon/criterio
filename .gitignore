@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.agents/
+.claude/
+.codex/
+skills-lock.json
+VOICE*.md
+!VOICE.template.md
+EDITORIAL.md
+private/
+corpus/

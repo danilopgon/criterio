@@ -1,0 +1,4 @@
+interface:
+  display_name: "Criterio"
+  short_description: "Escritura y revisión editorial en español"
+  default_prompt: "Usa $criterio para revisar este texto en español y comprobar que conserva los datos y la voz del autor."
