@@ -1,0 +1,47 @@
+{
+  "61": {
+    "titulo": "Ayuda de producto",
+    "encargo": "Pule este aviso para la pantalla de exportación.",
+    "texto": "El archivo estará disponible durante 24 horas. Si cierras esta pestaña, podrás descargarlo desde \"Mis informes\"."
+  },
+  "62": {
+    "titulo": "Noticia local",
+    "encargo": "Pule esta entradilla para el periódico local.",
+    "texto": "Cabe destacar que el Ayuntamiento ha procedido a la apertura de una nueva sala de estudio en la biblioteca municipal. La nueva sala de estudio que ha abierto el Ayuntamiento en la biblioteca municipal tiene 32 plazas y abre los domingos."
+  },
+  "63": {
+    "titulo": "Crónica",
+    "encargo": "Pule este arranque de una crónica sin perder la voz del autor.",
+    "texto": "Mi abuelo llegó tarde a su propio homenaje. Llegó tarde porque, antes de salir de casa, se había sentado a ver cómo acababa el partido."
+  },
+  "64": {
+    "titulo": "Documentación",
+    "encargo": "Pule estas instrucciones de instalación.",
+    "texto": "Para proceder a la instalación del programa, es necesario ejecutar el comando `lumbre instalar` desde la raíz del proyecto. Una vez finalizada la instalación, se mostrará el mensaje \"Listo\", que indica que la instalación ha finalizado."
+  },
+  "65": {
+    "titulo": "Resultado de una prueba",
+    "encargo": "Pule este fragmento del informe técnico. Conserva el alcance del resultado.",
+    "texto": "La importación tardó 40 segundos con 500 pedidos. Aún no la hemos probado con los 12.000 pedidos del cierre de mes."
+  },
+  "66": {
+    "titulo": "Portfolio profesional",
+    "encargo": "Pule este párrafo para el apartado de experiencia. Mantén la diferencia entre mi trabajo y el del equipo.",
+    "texto": "En el marco de un proceso de mejora de la accesibilidad, el equipo llevó a cabo el rediseño del formulario de alta con el objetivo de mejorar su accesibilidad. Por mi parte, yo me encargué de que los errores se pudieran leer con un lector de pantalla."
+  },
+  "71": {
+    "titulo": "Explicación técnica",
+    "encargo": "Redacta entre 55 y 85 palabras para el blog del equipo. Explica a una persona que usa la aplicación por qué una búsqueda puede no encontrar un documento recién publicado. Usa solo las notas.",
+    "texto": "La publicación es inmediata. El enlace directo funciona en cuanto se publica. El buscador consulta un índice que se actualiza cada 15 minutos. Si falla la actualización, se conserva el índice anterior hasta la siguiente actualización correcta. No hay un plazo máximo garantizado. El autor puede compartir el enlace directo mientras tanto."
+  },
+  "72": {
+    "titulo": "Columna vecinal",
+    "encargo": "Escribe una columna de opinión de entre 55 y 85 palabras en primera persona para el boletín del barrio. Defiende la propuesta y conserva la duda sobre su coste. Usa solo las notas.",
+    "texto": "En la plaza del barrio hay dos bancos. A mediodía, en julio, a los dos les da el sol. El año pasado mi madre esperaba de pie bajo el toldo de la farmacia mientras yo hacía la compra. Propongo trasladar uno de los bancos bajo los plátanos de la plaza, donde a esa hora hay sombra. El Ayuntamiento todavía no ha calculado cuánto costaría moverlo."
+  },
+  "73": {
+    "titulo": "Nota de lanzamiento",
+    "encargo": "Redacta entre 45 y 70 palabras para el boletín de clientes. Explica qué cambia para quienes organizan turnos, qué seguirá igual y qué deben hacer si han impreso la lista. Usa solo las notas.",
+    "texto": "Antes se enviaba un archivo distinto por cada cambio de turno. Desde hoy se puede compartir un enlace fijo al cuadrante. Al abrir el enlace se ve la última versión publicada. Solo los coordinadores tienen permiso para modificar los turnos. Una copia impresa no se actualiza. Si se usa papel, hay que comprobar la fecha de la copia frente a la del enlace antes de repartirla."
+  }
+}

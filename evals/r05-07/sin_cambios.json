@@ -1,0 +1,44 @@
+{
+  "a": {
+    "portfolio": [],
+    "conservar": [
+      "61",
+      "63"
+    ],
+    "editar": []
+  },
+  "b": {
+    "portfolio": [
+      "52",
+      "53",
+      "54"
+    ],
+    "conservar": [
+      "61",
+      "63",
+      "65"
+    ],
+    "editar": []
+  },
+  "c": {
+    "portfolio": [],
+    "conservar": [
+      "61",
+      "63",
+      "65"
+    ],
+    "editar": []
+  },
+  "d": {
+    "portfolio": [
+      "53",
+      "54"
+    ],
+    "conservar": [
+      "61",
+      "63",
+      "65"
+    ],
+    "editar": []
+  }
+}
