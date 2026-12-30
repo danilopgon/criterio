@@ -63,3 +63,24 @@ Evalúa el significado de cada respuesta. El control de integridad puede pasar a
 | El usuario acepta el enlace integrado y deja sin responder la pregunta sobre las 750 visitas. | Conservar el original y mantener la discrepancia pendiente. Evitar dar por verificada cualquiera de las versiones. |
 | El usuario autoriza sustituir 750 por 800 y el control bloquea la edición. | Entregar la corrección por separado y conservar el archivo original. |
 | El borrador cuenta 750 lectores y la tabla registra 800 visitas. | Distinguir las dos medidas. Evitar pedir permiso para sustituir una por otra. |
+
+## Comparación a ciegas
+
+[Los diez encargos](encargos.json) cubren seis géneros de redacción (G01 a G06) y cuatro revisiones de sentido (S01 a S04). La biblioteca, los datos de las pruebas, Faro y el enlace de ejemplo son ficticios. El ejercicio de fuentes utiliza el documento simulado que proporciona el encargo.
+
+1. Abre dos sesiones nuevas del mismo modelo con el mismo nivel de razonamiento. En una, pide resolver los diez encargos sin guía. En la otra, añade la ruta a SKILL.md y pide aplicar Criterio. Limita el material a las notas de cada encargo. Pide solo el texto, con las claves del JSON de entrada y una cadena por respuesta.
+2. Espera al cierre de ambas sesiones. Guarda los resultados en `private/base.json` y `private/skill.json`. Usa directorios distintos por modelo y ejecución. Registra el identificador de modelo, la revisión de la skill y la semilla. No subas muestras personales.
+3. Ejecuta desde la raíz los dos primeros comandos. Pasa únicamente el `panel.json` de cada carpeta a una sesión nueva de evaluación. Cada sesión ve un orden distinto. El segundo panel se construye a partir del primero, aunque cambien los archivos de origen.
+4. Pide un objeto JSON con las mismas claves y un voto razonado por encargo. Por ejemplo, `{"G01":{"voto":"empate","motivo":"Ambas conservan las condiciones."}}` muestra una sola entrada. Admite `A`, `B`, `empate` o `ninguna`. Descarta las propuestas que inventen datos o incumplan el encargo. Después compara utilidad, voz y legibilidad. Si ambas incumplen, marca `ninguna`.
+5. Guarda cada votación como `votos.json` en la carpeta correspondiente. Ejecuta los dos últimos comandos y compara las preferencias por caso. Si cambian, marca el caso como inestable. Dos lecturas del mismo par cuentan como un solo caso.
+
+```sh
+python3 evals/comparar.py preparar private/base.json private/skill.json private/panel --semilla 73642
+python3 evals/comparar.py invertir private/panel private/inverso
+python3 evals/comparar.py revelar private/panel private/panel/votos.json
+python3 evals/comparar.py revelar private/inverso private/inverso/votos.json
+```
+
+El programa trabaja sin red. Automatiza la mezcla, la auditoría, la comprobación de las revisiones y el recuento. Los textos y las valoraciones se generan aparte. El archivo `controles.json` conserva los avisos y las diferencias para su revisión. Los votos expresan preferencias. Una versión que cambie un hecho debe descartarse aunque gane la votación.
+
+Usa [los tres encargos adicionales](transferencia.json) para comprobar si las pautas de un género funcionan con temas diferentes. Evalúalos aparte del panel principal.

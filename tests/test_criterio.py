@@ -18,6 +18,7 @@ PAIRS = {
     "ST-11": ("Cabe señalar que funciona.", "Cabe en la mochila."),
     "ST-12": ("Llevar a cabo la implementación de filtros", "La implementación de referencia"),
     "ST-13": ("Se erige como alternativa", "Se erige un monumento"),
+    "ST-15": ("Esto hace sentido", "Esto tiene sentido"),
     "ST-17": ("Los expertos aseguran que funciona.", "Los expertos del comité publicaron el informe."),
     "ST-18": ("Podría potencialmente fallar.", "Podría fallar."),
     "ST-24": ("Claro, aquí tienes el texto.", "Un mensaje claro."),

@@ -1,0 +1,5 @@
+{
+  "P": "Redacta un post para un equipo web, hasta 80 palabras. Aprendí que conviene mirar cuántas veces se carga el mismo recurso antes de comprimirlo. En una prueba local, la pantalla pedía el mismo icono 12 veces. Tras reutilizarlo solo hizo una petición. Aún no he medido la velocidad en producción.",
+  "D": "Escribe un párrafo divulgativo de hasta 75 palabras para familias. El polideportivo registró 260 entradas de 140 abonados en mayo. Cuenta una entrada cada vez que se accede y una persona por cada abono individual distinto. Explica cómo es posible.",
+  "R": "Escribe el inicio de un README de hasta 75 palabras. La utilidad Senda detecta filas duplicadas en un CSV. Requiere Python 3.11 o posterior. Desde la raíz del proyecto debe ejecutarse `python3 senda.py socios.csv`. Muestra por pantalla cuántas filas se repiten y deja el CSV intacto. No ejecutes el comando."
+}

@@ -1,10 +1,24 @@
 # Criterio
 
-Una skill para escribir y revisar textos en español con Codex y Claude Code.
+Criterio ayuda a Codex y Claude Code a escribir y revisar textos en español. Señala frases de relleno, comprueba qué datos cambian al editar y pregunta antes de atribuirte una opinión.
 
 Cuando escribía para RTVE sobre [la deforestación de la Amazonía](https://www.rtve.es/play/noticias/20230518/vida-selva-amazonica-experiencia-4-espanoles-peru/2446345.shtml), tenía que contar cuánto terreno se perdía cada año. Para que el lector se hiciera una idea del tamaño, comparé la superficie con la de dos provincias españolas.
 
 Soy Dani López González. Ahora desarrollo software y he trasladado a esta skill parte de lo que aprendí como periodista. Me interesa que, cuando un agente revise un texto, sepa cuándo una cifra necesita contexto, a quién atribuir una afirmación y qué frases puede ahorrarse.
+
+## Pruébalo en tu proyecto
+
+Con acceso al repositorio y Node.js, ejecuta este comando desde la raíz de tu proyecto.
+
+```sh
+npx skills add danilopgon/criterio --skill criterio
+```
+
+Después pídele al agente que revise un párrafo.
+
+> Usa Criterio para revisar el apartado de experiencia de mi portfolio. Distingue lo que hice yo de lo que hizo el equipo y conserva las cifras. Enséñame la propuesta sin modificar el archivo.
+
+Los scripts funcionan con Python 3.10 o posterior. Puedes consultar [las opciones de instalación](#instalación) y [los 28 ejemplos de edición](skills/criterio/references/catalogo.md).
 
 ## ¿Hasta dónde puede llegar el editor?
 
@@ -52,13 +66,7 @@ Sin `--derive`, los 70 km activan el bloqueo habitual. Con la operación explíc
 
 ## Instalación
 
-Con Node.js y acceso al repositorio, ejecuta en tu proyecto
-
-```sh
-npx skills add danilopgon/criterio --skill criterio
-```
-
-Para elegir los dos agentes desde la terminal, añade `-a codex claude-code`. Si ya tienes un clon, puedes instalar desde la raíz con `npx skills add . --skill criterio`. Los scripts requieren Python 3.10 o posterior y usan solo la biblioteca estándar.
+Mientras el repositorio sea privado, instala desde un clon local o usa credenciales de Git con acceso de lectura. Para elegir los dos agentes desde la terminal, añade `-a codex claude-code`. Si ya tienes un clon, puedes instalar desde la raíz con `npx skills add . --skill criterio`. Los scripts requieren Python 3.10 o posterior y usan solo la biblioteca estándar.
 
 ## Uso
 
@@ -81,7 +89,7 @@ python3 -m unittest discover -s tests -v
 
 Elige la política de `check` con `--mode strict`, `--mode editorial` o `--mode research`. En modo estricto se bloquea también el uso de `--derive`. El informe JSON identifica la política en `policy`.
 
-El auditor busca 12 indicios del [catálogo de 28 señales](skills/criterio/references/catalogo.md). Cada aviso incluye la regla, la línea y la columna. El comprobador compara los elementos protegidos de ambos archivos y cuenta las repeticiones. Ambos trabajan en local, leen UTF-8 y admiten `-` para una entrada por stdin. Con `--json`, el campo `blocked` indica si hay cambios de integridad. El informe de diferencias puede contener fragmentos privados.
+El auditor busca 13 indicios del [catálogo de 28 señales](skills/criterio/references/catalogo.md). Cada aviso incluye la regla, la línea y la columna. El comprobador compara los elementos protegidos de ambos archivos y cuenta las repeticiones. Ambos trabajan en local, leen UTF-8 y admiten `-` para una entrada por stdin. Con `--json`, el campo `blocked` indica si hay cambios de integridad. El informe de diferencias puede contener fragmentos privados.
 
 | Salida | Significado |
 | --- | --- |
@@ -89,7 +97,9 @@ El auditor busca 12 indicios del [catálogo de 28 señales](skills/criterio/refe
 | 1 | Hay una diferencia sin justificar en un elemento protegido o el cálculo falla |
 | 2 | Error de argumentos o lectura |
 
-Se comprueban cifras en dígitos, citas entre comillas dobles o angulares, bloques citados con `>`, enlaces habituales de Markdown, URL HTTP(S), código en línea y en bloque, metadatos iniciales y algunos marcadores de plantilla. El analizador admite Markdown sencillo. Puede fallar con HTML, citas anidadas, escapes o enlaces complejos. Las unidades, negaciones, relaciones entre datos y atribuciones requieren revisión editorial.
+Se comprueban cifras en dígitos, citas entre comillas simples, dobles o angulares en una o varias líneas del mismo bloque de prosa, bloques citados con `>`, enlaces habituales de Markdown, URL HTTP(S), código en línea y en bloque, metadatos iniciales y algunos marcadores de plantilla. El analizador admite Markdown sencillo. Puede fallar con HTML, citas anidadas, escapes o enlaces complejos. También se comprueba cada cifra junto a su unidad cuando el script la reconoce. Por ejemplo, pasar de 18 minutos a 18 segundos bloquea la revisión. El control admite cambiar el espacio entre cifra y unidad, pero conserva la grafía de la unidad. La lista de unidades de tiempo, distancia, masa, moneda y otras magnitudes está en `PROTECTED_UNIT` dentro del [script](skills/criterio/scripts/criterio.py).
+
+Si dos personas tardaron 30 y 48 horas, intercambiar sus tiempos deja las mismas cantidades en el texto. El agente debe [revisar a quién corresponde cada dato](skills/criterio/references/sentido.md), además de las unidades no reconocidas, las negaciones y las relaciones de causa y efecto.
 
 ## Comillas
 
@@ -100,7 +110,7 @@ python3 skills/criterio/scripts/criterio.py quotes original.md > revision.md
 python3 skills/criterio/scripts/criterio.py check original.md revision.md
 ```
 
-El primer comando escribe el resultado en la salida estándar. Usa una ruta de destino distinta del original. El segundo admite cambiar las comillas a rectas dobles y bloquea los cambios en el contenido de la cita. Revisa a mano las citas anidadas o repartidas entre varias líneas.
+El primer comando escribe el resultado en la salida estándar. Usa una ruta de destino distinta del original. El segundo admite cambiar las comillas a rectas dobles y bloquea los cambios en el contenido de la cita. Revisa a mano las citas anidadas o que atraviesan distintos bloques de Markdown.
 
 ## Prueba de fuentes
 
@@ -112,8 +122,16 @@ python3 skills/criterio/scripts/criterio.py check examples/fuentes-original.md e
 
 Prueba a cambiar en la revisión las 800 visitas por 900 sin tocar la ficha. El comprobador bloqueará la edición porque el pasaje ya no coincide. Si cambias también la ficha, la comprobación local puede pasar. El agente debe leer la fuente y comprobar el dato. La validación automática de fichas cubre frases añadidas con un enlace en línea.
 
+## ¿Qué tal escribe?
+
+Probamos seis encargos de redacción y cuatro de revisión en dos modelos. En 20 comparaciones a ciegas, los dos evaluadores de IA prefirieron Criterio en 8, la versión sin guía en 4 y empataron 3 textos idénticos. En las otras 5 comparaciones hubo desacuerdo. Consulta [los resultados, las limitaciones y el método](evals/resultados.md).
+
 ## Desarrollo
 
 Lee [las decisiones editoriales](skills/criterio/references/oficio.md) y las [pruebas de evaluación](evals/README.md). Cada regla nueva debe incluir un ejemplo que active el aviso y otro que convenga dejar intacto. Los textos de ejemplo que contienen deliberadamente una expresión se revisan aparte.
 
 Proyecto personal de Dani López González, sin afiliación institucional con RTVE.
+
+## Licencia
+
+[MIT](LICENSE) para el código y los materiales originales de Criterio. Los artículos y las fuentes enlazadas pertenecen a sus respectivos titulares.

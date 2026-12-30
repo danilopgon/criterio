@@ -15,11 +15,14 @@ RULES = {
               "Comprueba si la oposición aporta una diferencia concreta."),
     "ST-03": (r"\by ah[ií] (?:reside|está) la (?:verdadera )?magia\b", "Revisa si el remate añade algo."),
     "ST-08": (r"\b(?:marca un antes y un después|salto de gigante)\b", "Identifica qué cambió y con qué evidencia."),
-    "ST-09": (r"\b(?:potenciar sinergias|generar valor diferencial)\b", "Nombra quién hace qué."),
+    "ST-09": (r"\b(?:potenciar sinergias|generar valor diferencial|(?:mitigaciones|aprendizajes|insights|hallazgos) accionables|soluciones de alto impacto|palancas de transformación)\b",
+              "Explica la acción y su finalidad sin reducir el alcance del apartado."),
     "ST-11": (r"\b(?:cabe (?:destacar|señalar) que|es importante destacar que)\b", "Prueba a quitar el preámbulo."),
-    "ST-12": (r"\b(?:llevar a cabo|proceder a) la (?:implementación|realización|validación|ejecución) de\b",
+    "ST-12": (r"\b(?:(?:llevar a cabo|proceder a) la (?:implementación|realización|validación|ejecución) del?|(?:realizar|efectuar) (?:la|una) (?:optimización|implementación|evaluación|verificación) del?)\b",
               "Prueba un verbo directo."),
     "ST-13": (r"\bse erige como\b", "Prueba con el verbo ser."),
+    "ST-15": (r"\b(?:hac(?:e|en|er|ía) sentido|haga sentido|(?:atend(?:er|í|ió|ieron|imos)|atiend[eo]) a (?:la|una) reunión)\b",
+              "Revisa el sentido y la variedad del autor. Valora tener sentido o asistir a una reunión."),
     "ST-17": (r"\b(?:diversos|numerosos|los) expertos (?:coinciden en|afirman|aseguran) que\b",
               "Comprueba si se identifica la fuente."),
     "ST-18": (r"\bpodría (?:llegar a (?:ser|considerarse) potencialmente|potencialmente)\b",
@@ -30,13 +33,14 @@ RULES = {
               "Valora si puedes presentar el tema directamente."),
 }
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
+NUMBER = r"[+−-]?\d+(?:[.,:/-]\d+)*(?:[ \u00a0\u202f]?\%|[‰ºª])?"
 TOKEN = re.compile(
     r"(?P<code>(?<!\x60)(?P<ticks>\x60+)(?!\x60).+?(?<!\x60)(?P=ticks)(?!\x60))"
-    r"""|(?P<quote>«[^»]+»|“[^”]+”|"[^"\n]+"|(?<!\w)'(?:[^'\n]|(?<=\w)'(?=\w))+'(?!\w)"""
-    r"|‘(?:[^’\n]|(?<=\w)’(?=\w))+’(?!\w))"
+    r"""|(?P<quote>«[^»]+»|“[^”]+”|"[^"]+"|(?<!\w)'(?:[^']|(?<=\w)'(?=\w))+'(?!\w)"""
+    r"|‘(?:[^’]|(?<=\w)’(?=\w))+’(?!\w))"
     r"|(?P<link>(?<=\]\()(?:[^()\n]|\([^()\n]*\))+\)|https?://[^\s<>]+)"
     r"|(?P<placeholder>\{\{[^{}\n]+\}\}|\$\{[^{}\n]+\})"
-    r"|(?P<number>[+−-]?\d+(?:[.,:/-]\d+)*(?:[ \u00a0\u202f]?\%|[‰ºª])?)",
+    rf"|(?P<number>{NUMBER})",
     re.DOTALL,
 )
 
@@ -111,7 +115,7 @@ def straight_quotes(text):
         token = match[0]
         if match.lastgroup != "quote" or token.startswith('"'):
             return token
-        if re.search(r'[«»“”"\n]', token[1:-1]):
+        if re.search(r'[«»“”"]', token[1:-1]):
             return token
         return '"' + token[1:-1] + '"'
 
@@ -152,6 +156,14 @@ def audit(text):
 
 # Gramática cerrada. Cada término debe figurar literalmente en la prosa.
 UNIT = r"(?:km|m|cm|kg|g|s|min|h|€|kilómetros|metros|segundos|minutos|horas|euros)"
+PROTECTED_UNIT = (
+    r"(?:km/h|m/s|[kMG]i?B/s|[kMG]bps|[kMGT]i?B|KB|B|ppp|px|°[CF]|º[CF]|"
+    r"kWh|kW|W|Hz|MHz|GHz|ms|µs|ns|mm|mg|ml|mL|L|l|[ckm]?m[²³]|"
+    r"milisegundos?|segundos?|minutos?|horas?|días?|semanas?|mes(?:es)?|años?|"
+    r"kilómetros?|metros?|centímetros?|milímetros?|kilos?|kilogramos?|gramos?|"
+    r"litros?|euros?|dólares?|EUR|USD|puntos porcentuales|" + UNIT + r")"
+)
+QUANTITY = re.compile(rf"(?P<n>{NUMBER})[ \t\u00a0\u202f]*(?P<u>{PROTECTED_UNIT})(?!\w)")
 INTEGER = r"(?:0|[1-9][0-9]{0,14})"
 MEASURE = re.compile(
     rf"(?<![\w.,:/+−-])(?P<n>{INTEGER}) (?P<unit>{UNIT})(?![\w/²³])"
@@ -159,6 +171,13 @@ MEASURE = re.compile(
 EQUATION = re.compile(
     rf"({INTEGER}) ({UNIT}) ([+-]) ({INTEGER}) \2 = ({INTEGER}) \2"
 )
+
+
+def quantities(text):
+    """Conservar la asociación entre cada cifra y su unidad, incluso al reordenar."""
+    visible = split(text, keep_numbers=True)[0]
+    return Counter(("quantity", f"{m['n']} {m['u']}") for m in QUANTITY.finditer(visible)
+                   if text[m.start():m.end()] == m[0])
 
 
 def measures(text):
@@ -188,7 +207,7 @@ def derive(before, after, formula):
     target = measures(after)
     if source - target or target - source != Counter([f"{total} {unit}"]):
         raise ValueError("Conserva las magnitudes originales y añade solo el resultado con su unidad.")
-    return total
+    return total, unit
 
 
 MODES = ("strict", "editorial", "research")
@@ -211,13 +230,16 @@ def check(before, after, formula=None, *, mode="editorial", sources=None):
         except ValueError as exc:
             return invalid("sources", str(exc))
     a, b = split(before)[1], split(after)[1]
+    a.update(quantities(before))
+    b.update(quantities(after))
     if formula is not None:
         try:
-            total = derive(before, after, formula)
+            total, unit = derive(before, after, formula)
         except ValueError as exc:
             return invalid("derivation", str(exc))
         # Autorizar exclusivamente una aparición adicional del resultado.
         a["number", total] += 1
+        a["quantity", f"{total} {unit}"] += 1
     # Emparejar solo citas que pueden pasar a rectas sin cambiar el contenido.
     if a != b:
         convertible = a - split(straight_quotes(before))[1]
