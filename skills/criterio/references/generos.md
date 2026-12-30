@@ -12,6 +12,20 @@ Explica qué podrá hacer el lector, qué necesita y cómo comprobar el resultad
 
 Busca una decisión, observación o dificultad concreta. Incluye la consecuencia demostrable y la limitación que importa. Atribuye las experiencias a quien las vivió. Escribe en primera persona solo cuando las notas lo respalden. Termina con la última idea útil. Usa una pregunta de cierre si de verdad interesa la respuesta.
 
+## Portfolio profesional
+
+Decide [cuánto detalle incluir](contexto.md) según la función del apartado. Una misma página puede responder a varias preguntas.
+
+| Apartado | Pregunta del lector | Qué contar |
+| --- | --- | --- |
+| Portada | ¿Qué me puedes aportar? | La propuesta principal en una frase que se entienda por sí sola. |
+| Capacidades | ¿Qué sabes hacer y para qué sirve? | La acción y su finalidad. Nombra una tecnología si define la especialidad o el lector necesita comprobar ese requisito. |
+| Experiencia | ¿De qué te ocupaste? | Responsabilidades, aportación personal y resultados respaldados. Distingue el trabajo del equipo del individual. |
+| Caso de estudio | ¿Cómo resolviste este problema? | El problema concreto, la decisión, las pruebas y lo que queda por comprobar. |
+| Documentación | ¿Cómo lo reproduzco? | Los pasos, las herramientas y la comprobación del resultado. |
+
+Si el usuario pide un ejemplo en la descripción de una capacidad, conserva la capacidad y presenta el ejemplo como una aplicación concreta.
+
 ## Otros encargos
 
 Respeta la convención del medio y las instrucciones del usuario. En textos breves, comprueba primero si basta con dejar el original intacto.

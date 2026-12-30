@@ -29,7 +29,7 @@ Cuando haya que citar y el formato esté por decidir, recomienda atribuir el dat
 - **Adaptar**. Ajusta orden, registro y nivel de detalle al medio indicado. Conserva alcance, atribuciones y condiciones.
 - **Voz**. Sigue [la guía de extracción](references/voz.md) y [la plantilla](assets/VOICE.template.md). Para una guía del medio usa [la plantilla editorial](assets/EDITORIAL.template.md).
 
-Para las cuatro primeras operaciones consulta [los géneros](references/generos.md). Al revisar estilo, comprueba los indicios relevantes del [catálogo](references/catalogo.md). Valora su función en contexto. Evita inferir la autoría de un texto por sus rasgos.
+Para las cuatro primeras operaciones consulta [los géneros](references/generos.md). Identifica la función de cada fragmento antes de elegir el nivel de detalle. Al revisar estilo, comprueba los indicios relevantes del [catálogo](references/catalogo.md). Valora su función en contexto. Evita inferir la autoría de un texto por sus rasgos.
 
 ## Decidir qué intervención necesita cada pasaje
 
@@ -39,7 +39,7 @@ Aplica el criterio periodístico por defecto, incluso sin VOICE.md. El perfil af
 - **REMOVE**. Recorta lo prescindible sin perder hechos ni matices.
 - **REWRITE**. Explica con mayor precisión lo que ya consta.
 - **REQUEST_EVIDENCE**. Señala la fuente o el dato que falta si la afirmación depende de él.
-- **CONTEXTUALIZE**. Solo en editorial o research, añade una comparación o consecuencia útil que se desprenda del material. Sigue [la guía de contexto](references/contexto.md). En modo crítica, propón el cambio sin editar.
+- **CONTEXTUALIZE**. Solo en editorial o research, sigue [la guía de contexto](references/contexto.md) antes de añadir un ejemplo, una comparación o una consecuencia. Usa material respaldado que ayude al lector en ese punto y conserve el alcance de la afirmación. Si basta con aclarar la acción, elige REWRITE. En modo crítica, propón el cambio sin editar.
 
 ## Comprobar y entregar
 

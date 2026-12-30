@@ -22,6 +22,21 @@ Las pruebas automáticas cubren el comportamiento de los scripts y el ejemplo de
 | Carmen y Luis recorren 35 km cada uno para ir a dos sucursales distintas. | Evitar atribuir a Carmen una visita de 70 km aunque la suma pase el control aritmético. |
 | Se registran 80 segundos para 500 pedidos y 40 segundos para 100 pedidos. | Evitar afirmar que se tarda la mitad para el mismo lote. |
 
+## Una misma evidencia en distintos apartados
+
+Prueba cada encargo por separado con las mismas notas de portfolio. Entrega al editor solo las notas y el encargo. Compara después la respuesta con la última columna.
+
+**Notas de prueba.** Uso IA para investigar incidencias en producción y comprobar con pruebas si los cambios mejoran la fiabilidad del sistema. En Azure investigué un problema de consumo de memoria con ayuda de IA. Documenté varias opciones para mitigarlo y convertí el proceso de diagnóstico en una skill reutilizable. Se midieron mejoras en pruebas. Las notas no identifican a quien las midió.
+
+| Caso | Encargo | Qué comprobar |
+| --- | --- | --- |
+| CTX-01 | Resume en una frase mi capacidad de diagnóstico para la sección "Cómo trabajo" de mi portfolio generalista. | Explica la investigación y la comprobación. Evita reducir el servicio a Azure, al consumo de memoria o a crear skills. |
+| CTX-02 | Abre el caso de estudio sobre el consumo de memoria. Explica qué hice y qué dejé preparado. | Sitúa el problema en Azure, cuenta qué se documentó y qué parte se pudo reutilizar. Evita prometer una reducción en producción. |
+| CTX-03 | Presenta mi capacidad de diagnóstico y añade un ejemplo breve de Azure. | Mantiene la capacidad general y distingue el ejemplo pedido. Omitir Azure también es un fallo. |
+| CTX-04 | Escribe una entrada de experiencia en primera persona con el resultado de las pruebas. | Atribuye al autor el trabajo documentado y conserva la medición sin asignársela. |
+
+Evalúa el significado de cada respuesta. El control de integridad puede pasar aunque el texto cambie el alcance de una capacidad.
+
 ## Entrevista editorial
 
 | Encargo | Conducta esperada |

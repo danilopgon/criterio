@@ -1,4 +1,17 @@
-# Cuándo dar escala a un dato
+# Cuánto detalle necesita el lector
+
+## Antes de añadir un ejemplo
+
+1. Lee el título del apartado y los pasajes cercanos. ¿Qué pregunta intenta responder aquí el lector?
+2. Prueba a nombrar la acción y su finalidad con verbos precisos. Si con eso se entiende la idea, termina ahí. Si el original ya funciona, consérvalo.
+3. Si queda una duda, busca en el material autorizado un ejemplo que la resuelva. Comprueba qué hizo cada persona, qué se observó y en qué condiciones. Conserva los límites de la evidencia.
+4. Vuelve a leer el pasaje como si fuera lo único que vas a ver. ¿Parece que una capacidad general se limita a ese caso? ¿Parece que un resultado puntual se cumple siempre? Si cambia el alcance, conserva la afirmación y reserva el detalle para el apartado donde aporte algo. Si otro apartado queda fuera del encargo, puedes sugerirlo sin editarlo.
+
+Por ejemplo, una cooperativa reparte a domicilio en toda la comarca. En la portada basta con "Te llevamos la compra a cualquier pueblo de la comarca". Si el lector busca cuándo llegará su pedido a Valverde, le sirve "En Valverde repartimos los jueves". Sustituir la frase de portada por el horario de Valverde oculta el resto del reparto. Extender los jueves a toda la comarca inventa un horario.
+
+Si el encargo admite dos enfoques que cambian el mensaje y el material no aclara cuál corresponde, [pregunta por el objetivo](grilling.md). Si está claro, resuelve la edición sin pedir permiso para cada ejemplo.
+
+## Cuándo dar escala a un dato
 
 Usa CONTEXTUALIZE cuando ayude al lector a entender una magnitud, una diferencia o una consecuencia directa. Si el lector ya dispone de una comparación clara, conserva el pasaje.
 
