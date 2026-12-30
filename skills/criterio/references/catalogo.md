@@ -28,7 +28,7 @@ Usa estos indicios para localizar problemas que el lector pueda percibir. Una co
 | ST-22 | Capitalización calcada | Cómo Crear Tu Primera Aplicación. | Mayúsculas según convenciones españolas y nombres propios, respetando títulos originales. | D |
 | ST-23 | Puntuación como muletilla | Tres incisos con raya en cada párrafo. | Revisar ritmo y sintaxis; conservar rayas españolas válidas, diálogo y citas. | M/S |
 | ST-24 | Residuos conversacionales | Claro, aquí tienes la versión solicitada… dentro del artículo. | Quitar el envoltorio cuando se entrega un artefacto autónomo. | D |
-| ST-25 | Cierres en piloto automático | Un post técnico que acaba con «¿Y tú, qué opinas?» sin razón. | Terminar cuando la pieza cumple su propósito; CTA solo si lo pide el medio. | S |
+| ST-25 | Cierres en piloto automático | Un post técnico que acaba con "¿Y tú, qué opinas?" sin razón. | Terminar cuando la pieza cumple su propósito; CTA solo si lo pide el medio. | S |
 | ST-26 | Uniformidad mecánica | Todos los párrafos tienen la misma longitud y las frases el mismo ritmo. | Aviso descriptivo; variar por función, no aleatoriamente. | M/S |
 | ST-27 | Inflación metadiscursiva | Esta sección tiene como objetivo explorar… | Exponer lo que importa; conservar un mapa del documento largo si facilita lectura. | D/S |
-| ST-28 | Voz prestada | «He vivido este reto de primera mano» sin hechos del autor. | Nunca inventar experiencia; preguntar o cambiar a exposición impersonal. | S, crítico |
+| ST-28 | Voz prestada | "He vivido este reto de primera mano" sin hechos del autor. | Nunca inventar experiencia; preguntar o cambiar a exposición impersonal. | S, crítico |

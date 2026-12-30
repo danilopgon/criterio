@@ -12,9 +12,9 @@ Puedes elegir cómo trabaja Criterio con las fuentes. El modo se aplica tanto a 
 
 | Modo | Qué puede hacer | Ejemplo de encargo |
 | --- | --- | --- |
-| `strict` | Editar solo con lo que le entregas, sin añadir deducciones. | «Acorta esta entrevista. Cíñete al original». |
-| `editorial` | Dar contexto con los datos disponibles. Es el modo predeterminado. | «Pule este reportaje y explica qué distancia recorre Carmen». |
-| `research` | Consultar fuentes externas, contrastarlas y citar cada dato que incorpora. | «Comprueba los datos de población con el último padrón publicado». |
+| `strict` | Editar solo con lo que le entregas, sin añadir deducciones. | Acorta esta entrevista. Cíñete al original. |
+| `editorial` | Dar contexto con los datos disponibles. Es el modo predeterminado. | Pule este reportaje y explica qué distancia recorre Carmen. |
+| `research` | Consultar fuentes externas, contrastarlas y citar cada dato que incorpora. | Comprueba los datos de población con el último padrón publicado. |
 
 Una petición clara de investigación activa `research`. El agente necesita acceso a las fuentes y avisa si no consigue consultarlas. Los scripts funcionan en local y nunca navegan. Puedes consultar [cómo se contrastan las fuentes](skills/criterio/references/fuentes.md).
 
@@ -62,10 +62,10 @@ Para elegir los dos agentes desde la terminal, añade `-a codex claude-code`. Si
 
 ## Uso
 
-- «Usa Criterio para revisar el README. Señala dónde pierdes el hilo y deja el archivo intacto».
-- «Pule este artículo. Respeta las citas y comprueba las cifras antes de guardar».
-- «Adapta estas notas a un post para quien mantiene la API. Indica qué falta por confirmar».
-- «Extrae mi voz de estas tres columnas y distingue los rasgos propios de los del medio».
+- Usa Criterio para revisar el README. Señala dónde pierdes el hilo y deja el archivo intacto.
+- Pule este artículo. Respeta las citas y comprueba las cifras antes de guardar.
+- Adapta estas notas a un post para quien mantiene la API. Indica qué falta por confirmar.
+- Extrae mi voz de estas tres columnas y distingue los rasgos propios de los del medio.
 
 La skill también redacta a partir de notas. Puedes añadir una [guía del medio](skills/criterio/assets/EDITORIAL.template.md) y un [perfil privado de voz](skills/criterio/assets/VOICE.template.md) en la raíz de tu proyecto como `EDITORIAL.md` y `VOICE.md`.
 
@@ -90,6 +90,17 @@ El auditor busca 12 indicios del [catálogo de 28 señales](skills/criterio/refe
 | 2 | Error de argumentos o lectura |
 
 Se comprueban cifras en dígitos, citas entre comillas dobles o angulares, bloques citados con `>`, enlaces habituales de Markdown, URL HTTP(S), código en línea y en bloque, metadatos iniciales y algunos marcadores de plantilla. El analizador admite Markdown sencillo. Puede fallar con HTML, citas anidadas, escapes o enlaces complejos. Las unidades, negaciones, relaciones entre datos y atribuciones requieren revisión editorial.
+
+## Comillas
+
+Criterio usa comillas dobles rectas (`"texto"`) al escribir y al editar. El aviso `TIP-01` señala las líneas que puede unificar. Es una [decisión de estilo](skills/criterio/references/oficio.md#comillas-en-pantalla). Puedes probarla con una copia del texto.
+
+```sh
+python3 skills/criterio/scripts/criterio.py quotes original.md > revision.md
+python3 skills/criterio/scripts/criterio.py check original.md revision.md
+```
+
+El primer comando escribe el resultado en la salida estándar. Usa una ruta de destino distinta del original. El segundo admite cambiar las comillas a rectas dobles y bloquea los cambios en el contenido de la cita. Revisa a mano las citas anidadas o repartidas entre varias líneas.
 
 ## Prueba de fuentes
 

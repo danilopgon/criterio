@@ -19,7 +19,7 @@ RULES = {
     "ST-11": (r"\b(?:cabe (?:destacar|señalar) que|es importante destacar que)\b", "Prueba a quitar el preámbulo."),
     "ST-12": (r"\b(?:llevar a cabo|proceder a) la (?:implementación|realización|validación|ejecución) de\b",
               "Prueba un verbo directo."),
-    "ST-13": (r"\bse erige como\b", "Comprueba si basta con «es»."),
+    "ST-13": (r"\bse erige como\b", "Prueba con el verbo ser."),
     "ST-17": (r"\b(?:diversos|numerosos|los) expertos (?:coinciden en|afirman|aseguran) que\b",
               "Comprueba si se identifica la fuente."),
     "ST-18": (r"\bpodría (?:llegar a (?:ser|considerarse) potencialmente|potencialmente)\b",
@@ -32,7 +32,8 @@ RULES = {
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
 TOKEN = re.compile(
     r"(?P<code>(?<!\x60)(?P<ticks>\x60+)(?!\x60).+?(?<!\x60)(?P=ticks)(?!\x60))"
-    r"|(?P<quote>«[^»]+»|“[^”]+”|\"[^\"\n]+\")"
+    r"""|(?P<quote>«[^»]+»|“[^”]+”|"[^"\n]+"|(?<!\w)'(?:[^'\n]|(?<=\w)'(?=\w))+'(?!\w)"""
+    r"|‘(?:[^’\n]|(?<=\w)’(?=\w))+’(?!\w))"
     r"|(?P<link>(?<=\]\()(?:[^()\n]|\([^()\n]*\))+\)|https?://[^\s<>]+)"
     r"|(?P<placeholder>\{\{[^{}\n]+\}\}|\$\{[^{}\n]+\})"
     r"|(?P<number>[+−-]?\d+(?:[.,:/-]\d+)*(?:[ \u00a0\u202f]?\%|[‰ºª])?)",
@@ -101,9 +102,46 @@ def split(text, *, keep_numbers=False):
     return "".join(masked), items
 
 
+def straight_quotes(text):
+    """Cambiar solo los delimitadores de citas simples en prosa Markdown."""
+    parts = []
+    fence = None
+
+    def convert(match):
+        token = match[0]
+        if match.lastgroup != "quote" or token.startswith('"'):
+            return token
+        if re.search(r'[«»“”"\n]', token[1:-1]):
+            return token
+        return '"' + token[1:-1] + '"'
+
+    for kind, value in chunks(text):
+        if kind == "quote":
+            body = re.sub(r"^\s*(?:> ?)+", "", value)
+            if fence:
+                if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*", body):
+                    fence = None
+            elif opening := FENCE.match(body):
+                fence = opening[1]
+            elif not body.startswith(("    ", "\t")):
+                value = TOKEN.sub(convert, value)
+        elif kind == "prose":
+            if value.strip():
+                fence = None
+            value = TOKEN.sub(convert, value)
+        parts.append(value)
+    return "".join(parts)
+
+
 def audit(text):
     visible, _ = split(text)
     findings = []
+    normalized = straight_quotes(text)
+    for line_no, (old, new) in enumerate(zip(text.splitlines(), normalized.splitlines()), 1):
+        if old != new:
+            column = next(i for i, (a, b) in enumerate(zip(old, new), 1) if a != b)
+            findings.append(dict(rule="TIP-01", line=line_no, column=column,
+                                 severity="warning", message="Usa comillas dobles rectas en esta línea."))
     for line_no, line in enumerate(visible.splitlines(), 1):
         for rule, (pattern, message) in RULES.items():
             for match in re.finditer(pattern, line, re.IGNORECASE):
@@ -180,6 +218,17 @@ def check(before, after, formula=None, *, mode="editorial", sources=None):
             return invalid("derivation", str(exc))
         # Autorizar exclusivamente una aparición adicional del resultado.
         a["number", total] += 1
+    # Emparejar solo citas que pueden pasar a rectas sin cambiar el contenido.
+    if a != b:
+        convertible = a - split(straight_quotes(before))[1]
+        for key, count in ((a - b) & convertible).items():
+            kind, value = key
+            if kind != "quote":
+                continue
+            target = kind, straight_quotes(value)
+            copies = min(count, max(0, b[target] - a[target]))
+            a[key] -= copies
+            a[target] += copies
     changes = []
     for action, diff in [("removed", a-b), ("added", b-a)]:
         for (kind, value), count in sorted(diff.items()):
@@ -196,9 +245,11 @@ def read(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
-    for mode in ("audit", "check"):
+    for mode in ("audit", "check", "quotes"):
         sub = modes.add_parser(mode)
         sub.add_argument("original", help="Archivo UTF-8 o - para stdin")
+        if mode == "quotes":
+            continue
         if mode == "check":
             sub.add_argument("revision")
             sub.add_argument("--mode", dest="policy", choices=MODES, default="editorial",
@@ -212,6 +263,9 @@ def main():
         parser.error("Solo un archivo puede leerse de stdin.")
     try:
         text = read(args.original)
+        if args.mode == "quotes":
+            sys.stdout.write(straight_quotes(text))
+            return 0
         if args.mode == "audit":
             result = audit(text)
         else:

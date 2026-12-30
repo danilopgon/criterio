@@ -27,4 +27,4 @@ El permiso se limita a añadir una aparición del resultado en prosa. Los dos op
 
 Se admiten las unidades `km`, `m`, `cm`, `kg`, `g`, `s`, `min`, `h`, `€`, `kilómetros`, `metros`, `segundos`, `minutos`, `horas` y `euros`.
 
-La comprobación automática cubre la operación y la presencia literal de las magnitudes en Markdown sencillo. Comprueba por separado la relación entre las cantidades y el significado de las unidades. Si el cálculo queda fuera de esta gramática, conserva el texto protegido y presenta la ampliación como propuesta pendiente de revisión. No escribas las cifras con letras para saltarte el control. Revisa también las equivalencias verbales, como «tarda la mitad».
+La comprobación automática cubre la operación y la presencia literal de las magnitudes en Markdown sencillo. Comprueba por separado la relación entre las cantidades y el significado de las unidades. Si el cálculo queda fuera de esta gramática, conserva el texto protegido y presenta la ampliación como propuesta pendiente de revisión. No escribas las cifras con letras para saltarte el control. Revisa también las equivalencias verbales, como "tarda la mitad".

@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/criterio"
 sys.path.insert(0, str(SKILL / "scripts"))
-from criterio import RULES, audit, check, split
+from criterio import RULES, audit, check, split, straight_quotes
 
 PAIRS = {
     "ST-01": ("En un mundo cada vez más rápido", "En un mundo ficticio"),
@@ -51,7 +51,8 @@ class Rules(unittest.TestCase):
         for before, after in [('«','»'), ('“','”'), ('"','"'), ('`','`'),
                               ('> ',''), ('~~~\n','\n~~~'), ('---\n','\n---')]:
             source = before + 'Cabe destacar que sí' + after + '\nCabe destacar que no.'
-            self.assertEqual(len(audit(source)), 1)
+            self.assertEqual([(h['rule'], h['line']) for h in audit(source)
+                              if h['rule'] != 'TIP-01'], [('ST-11', len(source.splitlines()))])
             self.assertEqual(len(split(source)[0]), len(source))
 
     def test_sample(self):
@@ -64,6 +65,59 @@ class Rules(unittest.TestCase):
 for key, (yes, no) in PAIRS.items():
     setattr(Rules, 'test_hit_' + key.replace('-', ''), pair_test(key, yes, True))
     setattr(Rules, 'test_keep_' + key.replace('-', ''), pair_test(key, no, False))
+
+
+class QuotationMarks(unittest.TestCase):
+    def test_house_style(self):
+        for path in [ROOT / "README.md", ROOT / "evals/README.md", *SKILL.rglob("*.md")]:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r'[«»“”]', path)
+
+    def test_delimiters(self):
+        for quoted in ('«Ana»', '“Ana”', '‘Ana’', "'Ana'"):
+            with self.subTest(quoted=quoted):
+                original = 'Dijo ' + quoted + '.'
+                expected = 'Dijo "Ana".'
+                self.assertEqual(straight_quotes(original), expected)
+                self.assertEqual(straight_quotes(expected), expected)
+                self.assertFalse(audit(expected))
+                self.assertEqual([(h['rule'], h['column']) for h in audit(original)], [('TIP-01', 6)])
+                for mode in ('strict', 'editorial', 'research'):
+                    self.assertFalse(check(original, expected, mode=mode))
+                    self.assertTrue(check(original, 'Dijo "Eva".', mode=mode))
+
+    def test_literals(self):
+        self.assertEqual(straight_quotes("Dijo 'O'Connor'."), """Dijo "O'Connor".""")
+        self.assertEqual(straight_quotes('‘L’Hospitalet’'), '"L’Hospitalet"')
+        for sample in ['`«x»`', '~~~\n“a”\n~~~', '    «x»', 'https://a.org/«x»',
+                       '[a](url/“x”)', '{{«a»}}', '---\nk: «a»\n---',
+                       "O'Connor y D'Angelo", "L’Hospitalet", '> ~~~\n> «x»\n> ~~~']:
+            with self.subTest(sample=sample):
+                self.assertEqual(straight_quotes(sample), sample)
+                self.assertFalse(audit(sample))
+                if '«' in sample:
+                    self.assertTrue(check(sample, sample.replace('«', '"').replace('»', '"')))
+
+    def test_counts_and_quotes(self):
+        before = '«Ana» y “Ana”'
+        self.assertFalse(check(before, '"Ana" y "Ana"'))
+        self.assertFalse(check(before, '"Ana" y “Ana”'))
+        self.assertTrue(check(before, '"Ana"'))
+        self.assertTrue(check(before, '"Ana" y "Ana" y "Ana"'))
+        self.assertTrue(check('«No, 10»', '"No, 11"'))
+        self.assertTrue(check('«No, 10»', '"No 10"'))
+        self.assertTrue(check('«No»', 'No'))
+        self.assertTrue(check('"Ana"', '«Ana»'))
+        self.assertFalse(check('> Dijo «sí».', '> Dijo "sí".'))
+        self.assertTrue(check('> Dijo «sí».', '> Dijo "no".'))
+        self.assertFalse(check('«Ana» 35 km y 35 km', '"Ana" 35 km y 35 km, 70 km',
+                               '35 km + 35 km = 70 km'))
+
+    def test_quotes_cli(self):
+        def run(*args):
+            return subprocess.run([sys.executable, str(SKILL / 'scripts/criterio.py'), *args],
+                                  input='Dijo «sí».\n', text=True, capture_output=True, check=True)
+        self.assertEqual(run('quotes', '-').stdout, 'Dijo "sí".\n')
+        self.assertFalse(json.loads(run('audit', '-', '--json').stdout)['blocked'])
 
 
 class Integrity(unittest.TestCase):
