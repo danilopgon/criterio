@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import sys
 
+from fuentes import additions
+
 # Cada regla necesita un caso que la active y otro que deba conservarse.
 RULES = {
     "ST-01": (r"\ben un mundo cada vez más\b", "Prueba a entrar por el hecho concreto."),
@@ -151,13 +153,31 @@ def derive(before, after, formula):
     return total
 
 
-def check(before, after, formula=None):
+MODES = ("strict", "editorial", "research")
+
+
+def invalid(kind, reason):
+    return [dict(kind=kind, action="invalid", value=reason, count=1)]
+
+
+def check(before, after, formula=None, *, mode="editorial", sources=None):
+    if mode not in MODES:
+        return invalid("mode", "Modo de fuentes desconocido.")
+    if mode == "strict" and formula is not None:
+        return invalid("derivation", "El modo strict excluye las deducciones nuevas.")
+    if sources is not None:
+        if mode != "research":
+            return invalid("sources", "Las ampliaciones externas requieren el modo research.")
+        try:
+            after = additions(after, sources, split)
+        except ValueError as exc:
+            return invalid("sources", str(exc))
     a, b = split(before)[1], split(after)[1]
     if formula is not None:
         try:
             total = derive(before, after, formula)
         except ValueError as exc:
-            return [dict(kind="derivation", action="invalid", value=str(exc), count=1)]
+            return invalid("derivation", str(exc))
         # Autorizar exclusivamente una aparición adicional del resultado.
         a["number", total] += 1
     changes = []
@@ -181,6 +201,9 @@ def main():
         sub.add_argument("original", help="Archivo UTF-8 o - para stdin")
         if mode == "check":
             sub.add_argument("revision")
+            sub.add_argument("--mode", dest="policy", choices=MODES, default="editorial",
+                             help="Política de fuentes para la revisión")
+            sub.add_argument("--sources", metavar="FICHAS", help="Archivo JSON de ampliaciones documentadas")
             sub.add_argument("--derive", metavar="OPERACIÓN",
                              help="Justificar una cifra añadida, p. ej. 35 km + 35 km = 70 km")
         sub.add_argument("--json", action="store_true")
@@ -189,12 +212,26 @@ def main():
         parser.error("Solo un archivo puede leerse de stdin.")
     try:
         text = read(args.original)
-        result = audit(text) if args.mode == "audit" else check(text, read(args.revision), args.derive)
-    except (OSError, UnicodeError) as exc:
+        if args.mode == "audit":
+            result = audit(text)
+        else:
+            sources = None
+            if args.sources is not None:
+                if args.sources == "-":
+                    parser.error("--sources requiere la ruta a un archivo JSON.")
+                sources = json.loads(read(args.sources))
+                if sources is None:
+                    parser.error("Se esperaba una lista de fuentes.")
+            result = check(text, read(args.revision), args.derive, mode=args.policy, sources=sources)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
     failed = bool(args.mode == "check" and result)
     if args.json:
         report = {"schema": 1, "mode": args.mode, "blocked": failed, "findings": result}
+        if args.mode == "check":
+            report["policy"] = args.policy
+            if sources is not None:
+                report["sources"] = args.sources
         if getattr(args, "derive", None) is not None:
             report["derivation"] = args.derive
         print(json.dumps(report, ensure_ascii=False))

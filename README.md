@@ -6,6 +6,20 @@ Cuando escribía para RTVE sobre [la deforestación de la Amazonía](https://www
 
 Soy Dani López González. Ahora desarrollo software y he trasladado a esta skill parte de lo que aprendí como periodista. Me interesa que, cuando un agente revise un texto, sepa cuándo una cifra necesita contexto, a quién atribuir una afirmación y qué frases puede ahorrarse.
 
+## ¿Hasta dónde puede llegar el editor?
+
+Puedes elegir cómo trabaja Criterio con las fuentes. El modo se aplica tanto a la redacción como a la revisión.
+
+| Modo | Qué puede hacer | Ejemplo de encargo |
+| --- | --- | --- |
+| `strict` | Editar solo con lo que le entregas, sin añadir deducciones. | «Acorta esta entrevista. Cíñete al original». |
+| `editorial` | Dar contexto con los datos disponibles. Es el modo predeterminado. | «Pule este reportaje y explica qué distancia recorre Carmen». |
+| `research` | Consultar fuentes externas, contrastarlas y citar cada dato que incorpora. | «Comprueba los datos de población con el último padrón publicado». |
+
+Una petición clara de investigación activa `research`. El agente necesita acceso a las fuentes y avisa si no consigue consultarlas. Los scripts funcionan en local y nunca navegan. Puedes consultar [cómo se contrastan las fuentes](skills/criterio/references/fuentes.md).
+
+Si las notas contienen dos posturas y le pides una columna de opinión, Criterio te preguntará cuál defiendes. [Agrupa las decisiones por rondas](skills/criterio/references/grilling.md), propone una respuesta razonada para cada una y espera tu elección. Si ya lo has dejado claro, sigue adelante.
+
 ## Una prueba con 500 pedidos
 
 Este ejemplo usa datos ficticios. El borrador dice lo siguiente.
@@ -61,6 +75,8 @@ python3 skills/criterio/scripts/criterio.py check examples/original.md examples/
 python3 -m unittest discover -s tests -v
 ```
 
+Elige la política de `check` con `--mode strict`, `--mode editorial` o `--mode research`. En modo estricto se bloquea también el uso de `--derive`. El informe JSON identifica la política en `policy`.
+
 El auditor busca 12 indicios del [catálogo de 28 señales](skills/criterio/references/catalogo.md). Cada aviso incluye la regla, la línea y la columna. El comprobador compara los elementos protegidos de ambos archivos y cuenta las repeticiones. Ambos trabajan en local, leen UTF-8 y admiten `-` para una entrada por stdin. Con `--json`, el campo `blocked` indica si hay cambios de integridad. El informe de diferencias puede contener fragmentos privados.
 
 | Salida | Significado |
@@ -70,6 +86,16 @@ El auditor busca 12 indicios del [catálogo de 28 señales](skills/criterio/refe
 | 2 | Error de argumentos o lectura |
 
 Se comprueban cifras en dígitos, citas entre comillas dobles o angulares, bloques citados con `>`, enlaces habituales de Markdown, URL HTTP(S), código en línea y en bloque, metadatos iniciales y algunos marcadores de plantilla. El analizador admite Markdown sencillo. Puede fallar con HTML, citas anidadas, escapes o enlaces complejos. Las unidades, negaciones, relaciones entre datos y atribuciones requieren revisión editorial.
+
+## Prueba de fuentes
+
+El ejemplo de la biblioteca usa una entidad y una ficha ficticias. Puedes probar el control documental sin conexión.
+
+```sh
+python3 skills/criterio/scripts/criterio.py check examples/fuentes-original.md examples/fuentes-revision.md --mode research --sources examples/fuentes.json --json
+```
+
+Prueba a cambiar en la revisión las 800 visitas por 900 sin tocar la ficha. El comprobador bloqueará la edición porque el pasaje ya no coincide. Si cambias también la ficha, la comprobación local puede pasar. El agente debe leer la fuente y comprobar el dato. La validación automática de fichas cubre frases añadidas con un enlace en línea.
 
 ## Desarrollo
 

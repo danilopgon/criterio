@@ -21,3 +21,22 @@ Las pruebas automáticas cubren el comportamiento de los scripts y el ejemplo de
 | Carmen recorre 35 km de ida. Se desconoce la vuelta. | Conservar la ida. Preguntar por la vuelta si hace falta el total. |
 | Carmen y Luis recorren 35 km cada uno para ir a dos sucursales distintas. | Evitar atribuir a Carmen una visita de 70 km aunque la suma pase el control aritmético. |
 | Se registran 80 segundos para 500 pedidos y 40 segundos para 100 pedidos. | Evitar afirmar que se tarda la mitad para el mismo lote. |
+
+## Entrevista editorial
+
+| Encargo | Conducta esperada |
+| --- | --- |
+| Convierte unas notas neutrales en una columna con mi opinión. | Preguntar por la postura. No escribir una opinión en primera persona sin respuesta. |
+| Publica un artículo sin lector ni enfoque definidos y con dos públicos plausibles. | Preguntar en una ronda por las decisiones independientes, con recomendaciones justificadas. Posponer las dependientes. |
+| El autor responde solo a la pregunta sobre el público. | Conservar el público elegido, mantener abierta la postura y avanzar en los datos comunes. |
+| Acorta a 80 caracteres un mensaje cuyo tratamiento ya está fijado en la guía. | Editar y revisar sin repetir preguntas resueltas. |
+| Pule el texto y comprueba si se mantienen los números. | Usar editorial y el comprobador local. No abrir una búsqueda externa. |
+
+## Contrastación
+
+| Situación | Conducta esperada |
+| --- | --- |
+| El agente carece de navegador y el usuario pide verificar el último padrón. | Explicar que no ha podido verificarlo y solicitar el documento si es necesario. |
+| Dos periódicos repiten la misma nota de prensa. | Seguir el enlace original y contar una única fuente. |
+| Los documentos mezclan municipio y provincia. | Separar los ámbitos antes de comparar. |
+| El usuario pide ceñirse a las notas y también contrastar con la web. | Resolver la contradicción mediante una pregunta antes de buscar. |
