@@ -15,37 +15,24 @@ En este ejemplo ficticio, la biblioteca anuncia que en junio abrirá la sala de 
 
 Si la noticia pasa a un boletín, conserva la atribución y la diferencia entre ambos horarios. Si el encargo solo dice "Haz algo para LinkedIn", comprueba primero si las notas aclaran qué quiere contar el autor.
 
-## Artículo divulgativo
+## Documentos con varios propósitos
 
-Localiza la pregunta que merece respuesta. Abre con el ejemplo, la cifra o la escena que mejor la plantea. Da escala solo si conoces los dos términos de la comparación. Atribuye los testimonios. Si la fuente habla de una experiencia individual, evita generalizarla. Reserva los subtítulos para cambios de tema. Al final comprueba si el lector puede responder a la pregunta inicial.
+Identifica la función de cada apartado. Cuando esté clara, aplica la ficha correspondiente sin pedir permiso por cada transición. Conserva la terminología, el tratamiento y la voz del conjunto. Si hay que elegir otro público o cambiar el objetivo, consulta al autor. Una cita o un ejemplo aislado pueden cumplir la función del párrafo que los contiene.
 
-Si la dificultad está en cómo se cuenta o se clasifica algo, prueba a seguir un solo caso. En una explicación de préstamos y lectores, por ejemplo, alguien que saca dos libros cuenta como un lector y dos préstamos. Usa una situación hipotética solo si se deduce de las reglas conocidas y el modo lo permite. Distingue el ejemplo de los datos observados.
+Por ejemplo, en el README de una herramienta de exportación, explica en la presentación qué trabajo resuelve. En la instalación, usa la ficha de documentación y comprueba los comandos. Si hay un caso de uso, muestra qué hizo el equipo y qué resultado pudo verificar. Al pulir, respeta la estructura recibida aunque detectes varios enfoques.
 
-## Documentación técnica
+## Fichas
 
-Explica qué podrá hacer el lector, qué necesita y cómo comprobar el resultado. Conserva rutas, identificadores, flags, mensajes de error y nombres de producto. Verifica los comandos contra el proyecto cuando tengas acceso. Si falta esa prueba, indica su alcance fuera del texto publicable. Repetir un término preciso ayuda a seguir el procedimiento. Una lista paralela puede mejorar la navegación.
+Lee solo las necesarias. Los identificadores también se usan con `audit --genre`.
 
-En un README, presenta el comando principal en un bloque de código que se pueda copiar. Explica desde dónde se ejecuta, sobre qué actúa y cómo se sabe si funcionó. Si el lector necesita ver el resultado en otro sitio, indica dónde.
-
-## Publicación profesional
-
-Busca una decisión, observación o dificultad concreta. Incluye la consecuencia demostrable y la limitación que importa. Atribuye las experiencias a quien las vivió. Escribe en primera persona solo cuando las notas lo respalden. Termina con la última idea útil. Usa una pregunta de cierre si de verdad interesa la respuesta.
-
-Cuando el autor quiera compartir un aprendizaje, busca qué decisión puede tomar el lector ante un problema parecido. Abre por el resultado o el problema. Si propones un siguiente paso, evita atribuir al autor planes que no ha expresado.
-
-## Portfolio profesional
-
-Decide [cuánto detalle incluir](contexto.md) según la función del apartado. Una misma página puede responder a varias preguntas.
-
-| Apartado | Pregunta del lector | Qué contar |
-| --- | --- | --- |
-| Portada | ¿Qué me puedes aportar? | La propuesta principal en una frase que se entienda por sí sola. |
-| Capacidades | ¿Qué sabes hacer y para qué sirve? | La acción y su finalidad. Nombra una tecnología si define la especialidad o el lector necesita comprobar ese requisito. |
-| Experiencia | ¿De qué te ocupaste? | Responsabilidades, aportación personal y resultados respaldados. Distingue el trabajo del equipo del individual. |
-| Caso de estudio | ¿Cómo resolviste este problema? | El problema concreto, la decisión, las pruebas y lo que queda por comprobar. |
-| Documentación | ¿Cómo lo reproduzco? | Los pasos, las herramientas y la comprobación del resultado. |
-
-Si el usuario pide un ejemplo en la descripción de una capacidad, conserva la capacidad y presenta el ejemplo como una aplicación concreta.
+- [Artículo divulgativo](generos/divulgacion.md) (`divulgacion`)
+- [Documentación técnica](generos/documentacion.md) (`documentacion`)
+- [Publicación profesional](generos/profesional.md) (`profesional`)
+- [Portfolio profesional](generos/portfolio.md) (`portfolio`)
+- [Noticia](generos/noticia.md) (`noticia`)
+- [Crónica](generos/cronica.md) (`cronica`)
+- [Opinión](generos/opinion.md) (`opinion`)
+- [Producto y UX](generos/producto.md) (`producto`)
 
 ## Otros encargos
 

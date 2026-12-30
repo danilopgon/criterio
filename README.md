@@ -79,6 +79,16 @@ El [género y el canal](skills/criterio/references/generos.md) se eligen por sep
 
 La skill también redacta a partir de notas. Puedes añadir una [guía del medio](skills/criterio/assets/EDITORIAL.template.md) y un [perfil privado de voz](skills/criterio/assets/VOICE.template.md) en la raíz de tu proyecto como `EDITORIAL.md` y `VOICE.md`.
 
+En un README, la presentación puede explicar para qué sirve el proyecto y la instalación indicar qué comando ejecutar. Criterio elige la guía de cada apartado. Si le pides pulir el texto, mantiene el orden y propone cualquier cambio de estructura aparte. Si le pides reescribirlo, puede reorganizarlo.
+
+Para orientar los consejos del linter, usa el identificador de una [ficha de género](skills/criterio/references/generos.md). Por ejemplo, para revisar instrucciones en una terminal compatible con estas órdenes, ejecuta desde la raíz del repo
+
+```sh
+printf '%s\n' 'Proceder a la ejecución del comando.' | python3 skills/criterio/scripts/criterio.py audit - --genre documentacion --json
+```
+
+El género ajusta el mensaje de algunos avisos. Se mantienen los mismos hallazgos y solo los fallos de integridad bloquean una revisión. Si hay varios géneros, revisa el estilo por apartado y comprueba la integridad del documento completo.
+
 ## Prueba local sin modelo
 
 Desde la raíz del clon ejecuta

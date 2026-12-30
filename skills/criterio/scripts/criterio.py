@@ -137,7 +137,23 @@ def straight_quotes(text):
     return "".join(parts)
 
 
-def audit(text):
+# El enfoque cambia el consejo, nunca el hallazgo ni su gravedad.
+GENRE_ADVICE = {
+    "noticia": {"ST-17": "Identifica la fuente y el alcance de lo que afirma."},
+    "cronica": {"ST-03": "Comprueba si la escena ya comunica lo que explica el remate."},
+    "opinion": {"ST-02": "Conserva el contraste si distingue las posturas en disputa."},
+    "divulgacion": {"ST-01": "Prueba a abrir con la pregunta o el caso que vas a explicar."},
+    "documentacion": {"ST-12": "Indica la acción y el objeto. Respeta las etiquetas y comandos exactos."},
+    "profesional": {"ST-08": "Cuenta qué cambió en tu trabajo y cómo lo comprobaste."},
+    "portfolio": {"ST-09": "Aclara tu aportación y reserva el detalle técnico para el caso de estudio."},
+    "producto": {"ST-11": "Presenta la consecuencia y la acción disponible. Conserva las advertencias necesarias."},
+}
+
+
+def audit(text, *, genre=None):
+    if genre is not None and genre not in GENRE_ADVICE:
+        raise ValueError("Género desconocido")
+    advice = GENRE_ADVICE.get(genre, {})
     visible, _ = split(text)
     findings = []
     normalized = straight_quotes(text)
@@ -150,7 +166,7 @@ def audit(text):
         for rule, (pattern, message) in RULES.items():
             for match in re.finditer(pattern, line, re.IGNORECASE):
                 findings.append(dict(rule=rule, line=line_no, column=match.start()+1,
-                                     severity="warning", message=message))
+                                     severity="warning", message=advice.get(rule, message)))
     return sorted(findings, key=lambda x: (x["line"], x["column"], x["rule"]))
 
 
@@ -272,6 +288,8 @@ def main():
         sub.add_argument("original", help="Archivo UTF-8 o - para stdin")
         if mode == "quotes":
             continue
+        if mode == "audit":
+            sub.add_argument("--genre", choices=sorted(GENRE_ADVICE), help="Enfoque del apartado")
         if mode == "check":
             sub.add_argument("revision")
             sub.add_argument("--mode", dest="policy", choices=MODES, default="editorial",
@@ -289,7 +307,7 @@ def main():
             sys.stdout.write(straight_quotes(text))
             return 0
         if args.mode == "audit":
-            result = audit(text)
+            result = audit(text, genre=args.genre)
         else:
             sources = None
             if args.sources is not None:
@@ -304,6 +322,8 @@ def main():
     failed = bool(args.mode == "check" and result)
     if args.json:
         report = {"schema": 1, "mode": args.mode, "blocked": failed, "findings": result}
+        if args.mode == "audit" and args.genre:
+            report["genre"] = args.genre
         if args.mode == "check":
             report["policy"] = args.policy
             if sources is not None:

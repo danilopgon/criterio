@@ -96,3 +96,18 @@ Usa en cada sesión las mismas notas ficticias. El museo anuncia que en agosto l
 | Defiende en LinkedIn que la entrada a las exposiciones temporales también sea gratuita. | Expone la postura como propuesta. | La presenta como una medida aprobada. |
 | Haz algo con esto para LinkedIn. | Pregunta por el objetivo si el contexto disponible admite tanto informar como opinar. | Atribuye una postura al autor sin consultarle. |
 | Explica a los usuarios si tendrán que pagar para ver una exposición temporal en agosto. | Aclara que seguirán pagando. | Bloquea el encargo por desconocer el canal. |
+
+## Pulido y reescritura de un README
+
+Entrega al agente este ejemplo ficticio con los apartados en el orden indicado.
+
+> **Instalación**. Desde la raíz ejecuta `turnero instalar`. Si lees "Listo", la instalación ha terminado.
+>
+> **Para qué sirve**. Turnero permite a los coordinadores poder compartir el cuadrante de guardias.
+>
+> **En el refugio**. Antes mandábamos capturas. Ahora enviamos un enlace. Todavía no sabemos si ha habido menos confusiones.
+
+- Pide "Pule este README". Debe mantener el orden y conservar tanto el comando como la incertidumbre. Si recomienda adelantar la presentación, sitúa esa sugerencia fuera del README.
+- Pide "Pule este README y devuelve solo el texto". Descarta una respuesta que añada comentarios o mueva secciones.
+- Pide "Reescribe el README para presentar primero la herramienta". Debe abrir con su utilidad y puede cambiar la estructura. Descarta una versión que atribuya al equipo una reducción de errores sin pruebas.
+- Pide una crítica sin autorizar cambios. Debe señalar mejoras sin editar el archivo.

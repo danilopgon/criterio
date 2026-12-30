@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "lector": "Noticia local",
+    "encargo": "Redacta para el boletín vecinal una noticia sobre la prueba de autobuses. Distingue lo que se ha contado de lo que queda por saber. Sin opiniones personales.",
+    "grupo": "bus"
+  },
+  {
+    "id": 2,
+    "lector": "Caso de portfolio",
+    "encargo": "Abre mi caso de portfolio para un responsable de producto. Cuenta en primera persona qué problema observé, qué decidí y qué me queda por comprobar.",
+    "grupo": "listas"
+  },
+  {
+    "id": 3,
+    "lector": "Crónica",
+    "encargo": "Escribe una crónica en primera persona para la revista del barrio. Abre con el momento más curioso y deja que se entienda por qué el taller acabó siendo distinto de lo previsto. Conserva la pregunta literal.",
+    "grupo": "radio"
+  },
+  {
+    "id": 4,
+    "lector": "Columna de opinión",
+    "encargo": "Escribe para el mismo boletín vecinal una columna breve en primera persona. Defiende mi postura de prolongar la prueba hasta septiembre y explica qué necesitaría saber antes de hacerla permanente.",
+    "grupo": "bus"
+  },
+  {
+    "id": 5,
+    "lector": "Ayuda de producto",
+    "encargo": "Escribe para el centro de ayuda. Explica a un coordinador cómo compartir la lista con los voluntarios y cómo comprobar que ven los cambios. Tutéalo.",
+    "grupo": "listas"
+  },
+  {
+    "id": 6,
+    "lector": "Experiencia profesional",
+    "encargo": "Cuenta en LinkedIn, en primera persona, qué aprendí como responsable del taller y qué haré la próxima vez. Conserva la frase literal del vecino.",
+    "grupo": "radio"
+  }
+]
