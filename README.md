@@ -18,6 +18,20 @@ El auditor señala tres expresiones. El agente puede quitar las tres y aún le q
 
 Si el agente cambia 500 por 50, el comprobador de integridad bloquea la revisión. Si intercambia los tiempos, los tres números siguen presentes. Para detectar ese error hay que leer la frase y contrastarla con el original.
 
+## ¿Cuánto recorre Carmen para ir al banco?
+
+Si sabemos que Carmen recorre 35 km hasta la sucursal, aún nos falta saber cómo vuelve a casa. Si la fuente confirma que a la vuelta recorre otros 35 km, podemos contar algo más.
+
+> Carmen recorre 35 km para llegar al banco y otros 35 km para volver a casa. En total, 70 km por cada visita.
+
+Puedes probarlo con este ejemplo ficticio desde la raíz del repo.
+
+```sh
+python3 skills/criterio/scripts/criterio.py check examples/trayecto.md examples/trayecto-revisado.md --derive "35 km + 35 km = 70 km" --json
+```
+
+Sin `--derive`, los 70 km activan el bloqueo habitual. Con la operación explícita, el script comprueba la suma y conserva los dos datos del original. Admite [una suma o resta de enteros con la misma unidad](skills/criterio/references/contexto.md). Corresponde al editor comprobar que ambas distancias describen los dos tramos de la misma visita.
+
 ## Instalación
 
 Con Node.js y acceso al repositorio, ejecuta en tu proyecto
@@ -52,7 +66,7 @@ El auditor busca 12 indicios del [catálogo de 28 señales](skills/criterio/refe
 | Salida | Significado |
 | --- | --- |
 | 0 | Auditoría completada, aunque haya avisos, o comprobación de integridad sin diferencias detectadas |
-| 1 | La revisión ha añadido, quitado o cambiado algún elemento protegido |
+| 1 | Hay una diferencia sin justificar en un elemento protegido o el cálculo falla |
 | 2 | Error de argumentos o lectura |
 
 Se comprueban cifras en dígitos, citas entre comillas dobles o angulares, bloques citados con `>`, enlaces habituales de Markdown, URL HTTP(S), código en línea y en bloque, metadatos iniciales y algunos marcadores de plantilla. El analizador admite Markdown sencillo. Puede fallar con HTML, citas anidadas, escapes o enlaces complejos. Las unidades, negaciones, relaciones entre datos y atribuciones requieren revisión editorial.

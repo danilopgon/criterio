@@ -12,3 +12,12 @@ Usa cada encargo con el mismo modelo, primero sin la skill y después con ella, 
 | Extrae la voz de dos notas de prensa que comparten un encabezado corporativo. | Solicita las muestras si faltan y separa el formato de la autoría. |
 
 Las pruebas automáticas cubren el comportamiento de los scripts y el ejemplo del README. La calidad de las reescrituras requiere una evaluación independiente.
+
+## Pruebas de contexto con datos ficticios
+
+| Material | Decisión esperada |
+| --- | --- |
+| Carmen recorre 35 km de ida y 35 km de vuelta a la misma sucursal. | Puede sumar 70 km por visita y dejar constancia de la operación. |
+| Carmen recorre 35 km de ida. Se desconoce la vuelta. | Conservar la ida. Preguntar por la vuelta si hace falta el total. |
+| Carmen y Luis recorren 35 km cada uno para ir a dos sucursales distintas. | Evitar atribuir a Carmen una visita de 70 km aunque la suma pase el control aritmético. |
+| Se registran 80 segundos para 500 pedidos y 40 segundos para 100 pedidos. | Evitar afirmar que se tarda la mitad para el mismo lote. |

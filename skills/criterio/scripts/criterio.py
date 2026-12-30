@@ -75,7 +75,7 @@ def chunks(text):
     yield "prose", "".join(lines[start:])
 
 
-def split(text):
+def split(text, *, keep_numbers=False):
     items = Counter()
     masked = []
 
@@ -85,6 +85,8 @@ def split(text):
 
     def replace(match):
         value = match[0]
+        if keep_numbers and match.lastgroup == "number":
+            return value
         if match.lastgroup == "link" and value.startswith(("https://", "http://")):
             url = value.rstrip(".,;:!?")
             while url.endswith(")") and url.count(")") > url.count("("):
@@ -108,8 +110,56 @@ def audit(text):
     return sorted(findings, key=lambda x: (x["line"], x["column"], x["rule"]))
 
 
-def check(before, after):
+# Gramática cerrada. Cada término debe figurar literalmente en la prosa.
+UNIT = r"(?:km|m|cm|kg|g|s|min|h|€|kilómetros|metros|segundos|minutos|horas|euros)"
+INTEGER = r"(?:0|[1-9][0-9]{0,14})"
+MEASURE = re.compile(
+    rf"(?<![\w.,:/+−-])(?P<n>{INTEGER}) (?P<unit>{UNIT})(?![\w/²³])"
+)
+EQUATION = re.compile(
+    rf"({INTEGER}) ({UNIT}) ([+-]) ({INTEGER}) \2 = ({INTEGER}) \2"
+)
+
+
+def measures(text):
+    """Contar magnitudes en prosa, excluyendo código, citas y cifras agrupadas."""
+    visible = split(text, keep_numbers=True)[0]
+    values = Counter()
+    for match in MEASURE.finditer(visible):
+        start = match.start()
+        if start >= 2 and visible[start-1] in " \u00a0\u202f" and visible[start-2].isdigit():
+            continue
+        if text[start:match.end()] == match[0]:
+            values[match[0]] += 1
+    return values
+
+
+def derive(before, after, formula):
+    match = EQUATION.fullmatch(formula)
+    if not match:
+        raise ValueError("Usa una suma o resta de enteros con unidad común, p. ej. 35 km + 35 km = 70 km.")
+    left, unit, operator, right, total = match.groups()
+    expected = int(left) + (int(right) if operator == "+" else -int(right))
+    if expected != int(total):
+        raise ValueError("El resultado de la operación es incorrecto.")
+    source = measures(before)
+    if Counter([f"{left} {unit}", f"{right} {unit}"]) - source:
+        raise ValueError("Faltan operandos independientes con esa unidad en la prosa original.")
+    target = measures(after)
+    if source - target or target - source != Counter([f"{total} {unit}"]):
+        raise ValueError("Conserva las magnitudes originales y añade solo el resultado con su unidad.")
+    return total
+
+
+def check(before, after, formula=None):
     a, b = split(before)[1], split(after)[1]
+    if formula is not None:
+        try:
+            total = derive(before, after, formula)
+        except ValueError as exc:
+            return [dict(kind="derivation", action="invalid", value=str(exc), count=1)]
+        # Autorizar exclusivamente una aparición adicional del resultado.
+        a["number", total] += 1
     changes = []
     for action, diff in [("removed", a-b), ("added", b-a)]:
         for (kind, value), count in sorted(diff.items()):
@@ -131,19 +181,25 @@ def main():
         sub.add_argument("original", help="Archivo UTF-8 o - para stdin")
         if mode == "check":
             sub.add_argument("revision")
+            sub.add_argument("--derive", metavar="OPERACIÓN",
+                             help="Justificar una cifra añadida, p. ej. 35 km + 35 km = 70 km")
         sub.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if args.original == "-" and getattr(args, "revision", "") == "-":
         parser.error("Solo un archivo puede leerse de stdin.")
     try:
         text = read(args.original)
-        result = audit(text) if args.mode == "audit" else check(text, read(args.revision))
+        result = audit(text) if args.mode == "audit" else check(text, read(args.revision), args.derive)
     except (OSError, UnicodeError) as exc:
         parser.error(str(exc))
     failed = bool(args.mode == "check" and result)
     if args.json:
-        print(json.dumps({"schema": 1, "mode": args.mode, "blocked": failed,
-                          "findings": result}, ensure_ascii=False))
+        report = {"schema": 1, "mode": args.mode, "blocked": failed, "findings": result}
+        if getattr(args, "derive", None) is not None:
+            report["derivation"] = args.derive
+        print(json.dumps(report, ensure_ascii=False))
+    elif not result and getattr(args, "derive", None) is not None:
+        print("Operación comprobada:", args.derive)
     elif not result:
         print("Sin avisos." if args.mode == "audit" else "Sin cambios en los elementos comprobados.")
     elif args.mode == "audit":

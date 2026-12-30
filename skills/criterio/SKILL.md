@@ -17,11 +17,21 @@ Aplica [las decisiones de edición](references/oficio.md) inspiradas en el traba
 
 Para las cuatro primeras operaciones consulta [los géneros](references/generos.md). Al revisar estilo, comprueba los indicios relevantes del [catálogo](references/catalogo.md). Valora su función en contexto. Evita inferir la autoría de un texto por sus rasgos.
 
+## Decidir qué intervención necesita cada pasaje
+
+Aplica el criterio periodístico por defecto, incluso sin VOICE.md. El perfil afina el registro y las preferencias del autor. Usa estas acciones internamente y muéstralas si se pide un diagnóstico.
+
+- **PRESERVE**. Conserva el recurso que ayuda al lector, aunque active un aviso.
+- **REMOVE**. Recorta lo prescindible sin perder hechos ni matices.
+- **REWRITE**. Explica con mayor precisión lo que ya consta.
+- **REQUEST_EVIDENCE**. Señala la fuente o el dato que falta si la afirmación depende de él.
+- **CONTEXTUALIZE**. Añade una comparación o consecuencia útil que se desprenda del material. Sigue [la guía de contexto](references/contexto.md). En modo crítica, propón el cambio sin editar.
+
 ## Comprobar y entregar
 
 Resuelve scripts/criterio.py con respecto al directorio de este SKILL.md. Usa Python 3.10 o posterior. Los dos comandos admiten - como entrada estándar para un archivo.
 
 1. Ejecuta `python3 scripts/criterio.py audit original.md --json` sobre el texto disponible. En redacción desde cero, audita el borrador. Revisa cada aviso antes de cambiar nada. Todos los avisos de estilo son orientativos.
-2. Al editar, conserva el original. Trabaja sobre una copia temporal y ejecuta `python3 scripts/criterio.py check original.md revision.md --json` antes de sustituirlo. Código 1 significa que cambió un elemento protegido. Restaura los cambios involuntarios y repite la comprobación. Si el encargo requiere un cambio de datos, muestra la diferencia por separado y deja el original intacto hasta que se resuelva. Código 2 indica un error de uso o lectura.
+2. Al editar, conserva el original. Trabaja sobre una copia temporal y ejecuta `python3 scripts/criterio.py check original.md revision.md --json` antes de sustituirlo. Para una cifra derivada usa únicamente la excepción documentada en la guía de contexto. Código 1 significa que cambió un elemento protegido. Restaura los cambios involuntarios y repite la comprobación. Si el encargo requiere un cambio de datos, muestra la diferencia por separado y deja el original intacto hasta que se resuelva. Código 2 indica un error de uso o lectura.
 3. Revisa a mano nombres, atribuciones, negaciones, fechas, unidades, alcance, causalidad y correspondencia entre cifras y sujetos. El script compara apariciones y permite reordenar fragmentos. Una comprobación limpia puede pasar por alto un intercambio de cantidades. Contrasta cada afirmación nueva con las fuentes disponibles. No inventes experiencias ni citas.
 4. Si no puedes ejecutar los scripts, declara el alcance manual y ofrece una propuesta sin sobrescribir el original. Si funcionan, entrega la pieza limpia o el informe solicitado. Separa las dudas y los bloqueos del contenido publicable.
