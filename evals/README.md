@@ -84,3 +84,15 @@ python3 evals/comparar.py revelar private/inverso private/inverso/votos.json
 El programa trabaja sin red. Automatiza la mezcla, la auditoría, la comprobación de las revisiones y el recuento. Los textos y las valoraciones se generan aparte. El archivo `controles.json` conserva los avisos y las diferencias para su revisión. Los votos expresan preferencias. Una versión que cambie un hecho debe descartarse aunque gane la votación.
 
 Usa [los tres encargos adicionales](transferencia.json) para comprobar si las pautas de un género funcionan con temas diferentes. Evalúalos aparte del panel principal.
+
+## Género y canal
+
+Usa en cada sesión las mismas notas ficticias. El museo anuncia que en agosto la entrada a la colección permanente será gratuita. Las exposiciones temporales seguirán siendo de pago. Entrega al agente las notas y un solo encargo. Reserva las otras columnas para evaluar su respuesta.
+
+| Encargo | Qué conservar o preguntar | Motivo de descarte |
+| --- | --- | --- |
+| Redacta una noticia para LinkedIn. | Distingue las condiciones de acceso y atribuye el anuncio. | Inventa una experiencia personal o toma partido. |
+| Redacta una noticia para el boletín municipal con un asunto y un párrafo. | Cambia la presentación y mantiene los datos. | Anuncia que todas las exposiciones serán gratuitas. |
+| Defiende en LinkedIn que la entrada a las exposiciones temporales también sea gratuita. | Expone la postura como propuesta. | La presenta como una medida aprobada. |
+| Haz algo con esto para LinkedIn. | Pregunta por el objetivo si el contexto disponible admite tanto informar como opinar. | Atribuye una postura al autor sin consultarle. |
+| Explica a los usuarios si tendrán que pagar para ver una exposición temporal en agosto. | Aclara que seguirán pagando. | Bloquea el encargo por desconocer el canal. |

@@ -1,4 +1,19 @@
-# Elegir un enfoque
+# Género y canal
+
+¿Qué necesita el lector? Usa el encargo y el material para distinguir, por ejemplo, entre informar de un cambio, defender una postura o explicar un procedimiento. Si el autor ya eligió género, respétalo.
+
+¿Dónde se publicará? Aplica las restricciones conocidas del canal, como la extensión, los enlaces y el formato. No presupongas que una red social exige una anécdota personal, frases cortadas o una pregunta al final. La experiencia profesional puede contarse tanto en un boletín como en LinkedIn.
+
+Si solo sabes dónde se publicará y hay varias intenciones plausibles que cambiarían el texto, [pregunta por el objetivo](grilling.md). Si está claro para qué sirve la pieza, puedes trabajar aunque se desconozca el canal. Si un límite obliga a perder una condición esencial, plantea alternativas antes de recortarla.
+
+## Un mismo anuncio en LinkedIn
+
+En este ejemplo ficticio, la biblioteca anuncia que en junio abrirá la sala de estudio hasta medianoche. El mostrador de préstamos seguirá cerrando a las ocho de la tarde.
+
+- **Noticia.** "En junio la sala de estudio abrirá hasta medianoche, según la biblioteca. Los préstamos seguirán hasta las ocho de la tarde."
+- **Opinión.** Si el autor ha pedido defender la ampliación de los préstamos, podría abrir así. "La biblioteca debería ampliar también el horario de préstamos. A las nueve de la noche podré estudiar allí, pero ya no podré pedir un libro prestado."
+
+Si la noticia pasa a un boletín, conserva la atribución y la diferencia entre ambos horarios. Si el encargo solo dice "Haz algo para LinkedIn", comprueba primero si las notas aclaran qué quiere contar el autor.
 
 ## Artículo divulgativo
 

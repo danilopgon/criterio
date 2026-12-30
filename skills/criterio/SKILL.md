@@ -30,7 +30,7 @@ Cuando haya que citar y el formato esté por decidir, recomienda atribuir el dat
 - **Adaptar**. Ajusta orden, registro y nivel de detalle al medio indicado. Conserva alcance, atribuciones y condiciones.
 - **Voz**. Sigue [la guía de extracción](references/voz.md) y [la plantilla](assets/VOICE.template.md). Para una guía del medio usa [la plantilla editorial](assets/EDITORIAL.template.md).
 
-Para las cuatro primeras operaciones consulta [los géneros](references/generos.md). Identifica la función de cada fragmento antes de elegir el nivel de detalle. Al revisar estilo, comprueba los indicios relevantes del [catálogo](references/catalogo.md). Valora su función en contexto. Evita inferir la autoría de un texto por sus rasgos.
+Para las cuatro primeras operaciones distingue [el género y el canal](references/generos.md). El propósito del texto orienta el enfoque. El canal condiciona la presentación. Al cambiar de canal conserva el género salvo que el usuario pida cambiarlo. Identifica la función de cada fragmento antes de elegir el nivel de detalle. Al revisar estilo, comprueba los indicios relevantes del [catálogo](references/catalogo.md). Valora su función en contexto. Evita inferir la autoría de un texto por sus rasgos.
 
 ## Decidir qué intervención necesita cada pasaje
 

@@ -75,6 +75,8 @@ Mientras el repositorio sea privado, instala desde un clon local o usa credencia
 - Adapta estas notas a un post para quien mantiene la API. Indica qué falta por confirmar.
 - Extrae mi voz de estas tres columnas y distingue los rasgos propios de los del medio.
 
+El [género y el canal](skills/criterio/references/generos.md) se eligen por separado. Si pides llevar una columna del boletín a LinkedIn, Criterio conserva tu postura y adapta la presentación.
+
 La skill también redacta a partir de notas. Puedes añadir una [guía del medio](skills/criterio/assets/EDITORIAL.template.md) y un [perfil privado de voz](skills/criterio/assets/VOICE.template.md) en la raíz de tu proyecto como `EDITORIAL.md` y `VOICE.md`.
 
 ## Prueba local sin modelo
