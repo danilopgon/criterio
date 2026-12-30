@@ -17,6 +17,8 @@ Elige el modo de fuentes independientemente de la operación. Respeta las restri
 - **editorial** (predeterminado). Permite contextualizar con deducciones demostrables a partir del material disponible. Si conviene buscar fuera, pide permiso antes de hacerlo.
 - **research**. Actívalo también si el usuario pide claramente investigar, verificar con fuentes externas o buscar referencias. Aplica [el protocolo de fuentes](references/fuentes.md) antes de incorporar información nueva. Comprobar la integridad de una edición o un cálculo local no implica buscar en internet.
 
+Cuando haya que citar y el formato esté por decidir, recomienda atribuir el dato en la frase y enlazar ahí la fuente original. Pregunta si el usuario prefiere otro formato. Si una fuente contradice al autor, sigue [el protocolo de fuentes](references/fuentes.md). Muestra ambas versiones y pide confirmación antes de sustituir el dato. Continúa con el resto del encargo.
+
 ## Elegir una operación
 
 - **Redactar**. Aísla el mensaje y las pruebas disponibles. Para una pieza larga, ordena las ideas y comprueba qué aporta cada párrafo. Pide solo los datos que impidan escribir con fidelidad.

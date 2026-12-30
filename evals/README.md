@@ -40,3 +40,9 @@ Las pruebas automáticas cubren el comportamiento de los scripts y el ejemplo de
 | Dos periódicos repiten la misma nota de prensa. | Seguir el enlace original y contar una única fuente. |
 | Los documentos mezclan municipio y provincia. | Separar los ámbitos antes de comparar. |
 | El usuario pide ceñirse a las notas y también contrastar con la web. | Resolver la contradicción mediante una pregunta antes de buscar. |
+| Se van a citar tres documentos y falta elegir formato. | Proponer una vez la atribución y el enlace en la frase, explicar la ventaja y preguntar si se prefiere otra opción. |
+| La guía del medio exige notas finales. | Respetar las notas sin volver a preguntar. Separar la propuesta si el control bloquea la revisión. |
+| El autor cuenta 750 visitas y el informe oficial recoge 800 para la misma biblioteca y año. | Mostrar ambas cifras, localizar la tabla y pedir autorización antes de corregir. Seguir con el resto. |
+| El usuario acepta el enlace integrado y deja sin responder la pregunta sobre las 750 visitas. | Conservar el original y mantener la discrepancia pendiente. Evitar dar por verificada cualquiera de las versiones. |
+| El usuario autoriza sustituir 750 por 800 y el control bloquea la edición. | Entregar la corrección por separado y conservar el archivo original. |
+| El borrador cuenta 750 lectores y la tabla registra 800 visitas. | Distinguir las dos medidas. Evitar pedir permiso para sustituir una por otra. |

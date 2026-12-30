@@ -77,6 +77,11 @@ class Research(unittest.TestCase):
         for status in ("unavailable", "conflict", "snippet", "offline"):
             self.assertTrue(self.review(status=status))
 
+    def test_documented_addition_cannot_replace_authors_count(self):
+        self.before = "La biblioteca abre de lunes a viernes. Recibió 750 visitas."
+        self.assertIn(dict(kind="number", action="removed", value="750", count=1),
+                      self.review())
+
     def test_link_mismatch(self):
         self.assertTrue(self.review(url="https://example.org/otro"))
         self.assertTrue(self.review(accessed="2025-02-30"))

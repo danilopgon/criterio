@@ -18,7 +18,11 @@ Puedes elegir cómo trabaja Criterio con las fuentes. El modo se aplica tanto a 
 
 Una petición clara de investigación activa `research`. El agente necesita acceso a las fuentes y avisa si no consigue consultarlas. Los scripts funcionan en local y nunca navegan. Puedes consultar [cómo se contrastan las fuentes](skills/criterio/references/fuentes.md).
 
-Si las notas contienen dos posturas y le pides una columna de opinión, Criterio te preguntará cuál defiendes. [Agrupa las decisiones por rondas](skills/criterio/references/grilling.md), propone una respuesta razonada para cada una y espera tu elección. Si ya lo has dejado claro, sigue adelante.
+Si aún no has elegido cómo citar, Criterio te propone atribuir el dato en la frase y enlazar ahí la fuente original. Te pregunta si prefieres otro formato, como notas al final.
+
+¿Y si tu borrador dice que la biblioteca recibió 750 visitas y la memoria municipal recoge 800? Criterio comprueba que las dos cifras correspondan a la misma sede y al mismo periodo. Si siguen sin cuadrar, te enseña ambas versiones y te pregunta antes de cambiar la tuya. Mientras tanto, sigue con el resto del texto.
+
+Lo mismo ocurre con las opiniones. Si las notas recogen dos posturas y le pides una columna, Criterio te preguntará cuál defiendes. [Agrupa las decisiones por rondas](skills/criterio/references/grilling.md) y explica qué recomienda en cada caso. Si ya lo has dejado claro, sigue adelante.
 
 ## Una prueba con 500 pedidos
 

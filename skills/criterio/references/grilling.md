@@ -23,3 +23,12 @@
 **Si pide tomar partido**. «1. ¿Qué propuesta quieres defender? Recomiendo que el argumento central se apoye en los tiempos de desplazamiento, que tenemos documentados para ambos barrios». Respeta que la postura solo puede aportarla el autor.
 
 **Encargo resuelto**. «Acorta este mensaje de ayuda a 80 caracteres y mantén el tratamiento de usted». Si toda la información necesaria está disponible, edita y comprueba la longitud.
+
+## Una ronda sobre fuentes
+
+En este ejemplo ficticio, el usuario ha pedido contrastar una nota sobre la biblioteca. El agente ya ha cotejado los dos recuentos y conoce ambas dudas.
+
+1. ¿Te encaja que atribuya cada dato en la frase y enlace ahí la fuente original? Así se puede consultar el dato sin perder el hilo. Si prefieres otro formato, como notas al final, dime cuál.
+2. Tu borrador recoge 750 visitas a la biblioteca en 2025. La tabla de visitas de la [memoria municipal](https://example.org/biblioteca) recoge 800 para la misma sede y el mismo año. ¿Cambio 750 por 800? Recomiendo usar las 800 porque la tabla incluye el recuento definitivo.
+
+Si el usuario responde «Sí a la primera», mantén las 750 visitas en el original y deja el dato pendiente de confirmación. Si la guía de estilo ya exige notas finales, pregunta solo por la cifra.
