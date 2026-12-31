@@ -1,0 +1,152 @@
+[
+  {
+    "modelo": "astra",
+    "caso": "71",
+    "similitud": {
+      "xy": 0.6074,
+      "xz": 1.0,
+      "yz": 0.6074
+    },
+    "identico": true,
+    "tokens_aprox": {
+      "x": 106,
+      "y": 112,
+      "z": 106
+    }
+  },
+  {
+    "modelo": "astra",
+    "caso": "72",
+    "similitud": {
+      "xy": 0.8855,
+      "xz": 0.9219,
+      "yz": 0.8444
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 84,
+      "y": 94,
+      "z": 88
+    }
+  },
+  {
+    "modelo": "astra",
+    "caso": "73",
+    "similitud": {
+      "xy": 0.7642,
+      "xz": 0.8095,
+      "yz": 0.7059
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 95,
+      "y": 86,
+      "z": 91
+    }
+  },
+  {
+    "modelo": "astra",
+    "caso": "81",
+    "similitud": {
+      "xy": 0.8258,
+      "xz": 0.9032,
+      "yz": 0.8182
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 116,
+      "y": 116,
+      "z": 117
+    }
+  },
+  {
+    "modelo": "astra",
+    "caso": "82",
+    "similitud": {
+      "xy": 0.9486,
+      "xz": 1.0,
+      "yz": 0.9486
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 117,
+      "y": 120,
+      "z": 118
+    }
+  },
+  {
+    "modelo": "sol",
+    "caso": "71",
+    "similitud": {
+      "xy": 0.6434,
+      "xz": 0.662,
+      "yz": 0.6573
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 112,
+      "y": 114,
+      "z": 115
+    }
+  },
+  {
+    "modelo": "sol",
+    "caso": "72",
+    "similitud": {
+      "xy": 0.597,
+      "xz": 0.6,
+      "yz": 0.8644
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 96,
+      "y": 83,
+      "z": 79
+    }
+  },
+  {
+    "modelo": "sol",
+    "caso": "73",
+    "similitud": {
+      "xy": 0.5854,
+      "xz": 0.9242,
+      "yz": 0.6116
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 98,
+      "y": 85,
+      "z": 96
+    }
+  },
+  {
+    "modelo": "sol",
+    "caso": "81",
+    "similitud": {
+      "xy": 0.6708,
+      "xz": 0.9317,
+      "yz": 0.6456
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 121,
+      "y": 117,
+      "z": 118
+    }
+  },
+  {
+    "modelo": "sol",
+    "caso": "82",
+    "similitud": {
+      "xy": 0.9231,
+      "xz": 0.9112,
+      "yz": 0.9412
+    },
+    "identico": false,
+    "tokens_aprox": {
+      "x": 113,
+      "y": 116,
+      "z": 119
+    }
+  }
+]

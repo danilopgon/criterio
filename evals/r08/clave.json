@@ -1,0 +1,52 @@
+[
+  {
+    "modelo": "astra",
+    "caso": "81",
+    "opciones": [
+      "y",
+      "z"
+    ]
+  },
+  {
+    "modelo": "sol",
+    "caso": "71",
+    "opciones": [
+      "x",
+      "z",
+      "y"
+    ]
+  },
+  {
+    "modelo": "astra",
+    "caso": "73",
+    "opciones": [
+      "z",
+      "y",
+      "x"
+    ]
+  },
+  {
+    "modelo": "sol",
+    "caso": "81",
+    "opciones": [
+      "z",
+      "y"
+    ]
+  },
+  {
+    "modelo": "astra",
+    "caso": "71",
+    "opciones": [
+      "xz",
+      "y"
+    ]
+  },
+  {
+    "modelo": "sol",
+    "caso": "73",
+    "opciones": [
+      "y",
+      "z"
+    ]
+  }
+]

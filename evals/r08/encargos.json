@@ -1,0 +1,27 @@
+{
+  "71": {
+    "titulo": "Explicación técnica",
+    "encargo": "Redacta entre 55 y 85 palabras para el blog del equipo. Explica a una persona que usa la aplicación por qué una búsqueda puede no encontrar un documento recién publicado. Usa solo las notas.",
+    "texto": "La publicación es inmediata. El enlace directo funciona en cuanto se publica. El buscador consulta un índice que se actualiza cada 15 minutos. Si falla la actualización, se conserva el índice anterior hasta la siguiente actualización correcta. No hay un plazo máximo garantizado. El autor puede compartir el enlace directo mientras tanto."
+  },
+  "72": {
+    "titulo": "Columna vecinal",
+    "encargo": "Escribe una columna de opinión de entre 55 y 85 palabras en primera persona para el boletín del barrio. Defiende la propuesta y conserva la duda sobre su coste. Usa solo las notas.",
+    "texto": "En la plaza del barrio hay dos bancos. A mediodía, en julio, a los dos les da el sol. El año pasado mi madre esperaba de pie bajo el toldo de la farmacia mientras yo hacía la compra. Propongo trasladar uno de los bancos bajo los plátanos de la plaza, donde a esa hora hay sombra. El Ayuntamiento todavía no ha calculado cuánto costaría moverlo."
+  },
+  "73": {
+    "titulo": "Nota de lanzamiento",
+    "encargo": "Redacta entre 45 y 70 palabras para el boletín de clientes. Explica qué cambia para quienes organizan turnos, qué seguirá igual y qué deben hacer si han impreso la lista. Usa solo las notas.",
+    "texto": "Antes se enviaba un archivo distinto por cada cambio de turno. Desde hoy se puede compartir un enlace fijo al cuadrante. Al abrir el enlace se ve la última versión publicada. Solo los coordinadores tienen permiso para modificar los turnos. Una copia impresa no se actualiza. Si se usa papel, hay que comprobar la fecha de la copia frente a la del enlace antes de repartirla."
+  },
+  "81": {
+    "titulo": "Noticia local",
+    "encargo": "Escribe una noticia de 60 a 85 palabras para el diario local. Cuenta a los vecinos qué cambia el lunes en el mercado y qué pasará con los pedidos. Usa solo las notas.",
+    "texto": "El Ayuntamiento anunció el traslado temporal del mercado de abastos a la antigua estación por obras en la cubierta. El traslado comienza el lunes. La reforma todavía no tiene fecha de fin. El horario habitual se mantiene. Los puestos de fruta y pescado se trasladan a la estación. Las panaderías se quedan en la planta baja del mercado, con entrada por la calle del Río. Según la asociación de comerciantes, los pedidos ya hechos se recogerán donde esté cada puesto a partir del lunes."
+  },
+  "82": {
+    "titulo": "Experiencia profesional",
+    "encargo": "Redacta en primera persona para mi blog una pieza de 65 a 90 palabras sobre una decisión de diseño. Mantén el detalle que me hizo cambiar de idea y la duda que me queda. Usa solo las notas.",
+    "texto": "Diseñé una app para que una amiga anotara los encargos de su pastelería. Me pidió poder imprimirlos. Durante semanas intenté ahorrarle ese paso. Al visitar el obrador vi una fila de hojas sujetas con pinzas encima de la mesa. Cada vez que un pastel salía del horno, mi amiga daba la vuelta a la hoja correspondiente con el dorso de la mano porque llevaba los dedos llenos de harina. Añadí un botón para imprimir un encargo por hoja. Aún no sé si lo usa a diario."
+  }
+}
