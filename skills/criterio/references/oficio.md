@@ -24,6 +24,10 @@ En LinkedIn, [José Miguel Ruiz](https://es.linkedin.com/posts/josemiguel-copyse
 
 El [estudio de Alonso Simón y colaboradores](https://matrix.aesla.org.es/RAEL/article/download/666/362/2949) agrupa los tipos de comillas en la tabla 3. En su muestra, las personas usaron más comillas en conjunto que GPT-3.5 y GPT-4. El estudio no permite aislar las angulares. Trata TIP-01 como una preferencia editorial. Evita atribuir la autoría de un texto por su puntuación.
 
+## Qué sabe ya el lector
+
+Si la instrucción permite actuar, prueba a quitar la explicación previa. Para repartir un cuadrante impreso basta con indicar qué fechas hay que comparar. Si el enlace deja de funcionar el viernes, el lector necesita saberlo. Conserva ese límite.
+
 ## Elegir el final
 
-Lee el texto sin la última frase. Si conserva todo lo que el lector necesita, considera terminar ahí. Una última instrucción, un límite o una duda pendiente pueden merecer ese espacio.
+Lee el texto sin la última frase. Si conserva todo lo que el lector necesita, considera terminar ahí. Una última instrucción, un límite o una duda pendiente pueden merecer ese espacio. Si el dato importa pero la frase se enreda, prueba a escribirla desde la perspectiva de quien va a usarlo.

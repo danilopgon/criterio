@@ -1,7 +1,7 @@
 ---
 name: criterio
 license: MIT
-description: Redactar y editar en español con criterio periodístico. Usar para investigar, verificar datos, citar fuentes, dar escala a cifras y extraer perfiles de voz. Usar al revisar estilo, claridad, calcos, relleno o slop en artículos, documentación y publicaciones, o al comparar una revisión con el original para detectar cambios en cifras, citas, código y enlaces.
+description: Redactar y editar en español con criterio periodístico. Admite edición exhaustiva a petición del usuario. Usar para investigar, verificar datos, citar fuentes, dar escala a cifras y extraer perfiles de voz. Usar al revisar estilo, claridad, calcos, relleno o slop en artículos, documentación y publicaciones, o al comparar una revisión con el original para detectar cambios en cifras, citas, código y enlaces.
 ---
 
 # Criterio
@@ -32,6 +32,12 @@ Cuando haya que citar y el formato esté por decidir, recomienda atribuir el dat
 - **Voz**. Sigue [la guía de extracción](references/voz.md) y [la plantilla](assets/VOICE.template.md). Para una guía del medio usa [la plantilla editorial](assets/EDITORIAL.template.md).
 
 Al redactar, criticar, pulir, reescribir o adaptar, distingue [el género y el canal](references/generos.md). El propósito del texto orienta el enfoque. El canal condiciona la presentación. Al cambiar de canal conserva el género salvo que el usuario pida cambiarlo. En documentos mixtos elige el enfoque por apartado y lee solo las fichas pertinentes. Mantén el alcance de la operación solicitada. Pregunta si hay que decidir un cambio de objetivo o de lector. Al revisar estilo, comprueba los indicios relevantes del [catálogo](references/catalogo.md). Valora su función en contexto. Evita inferir la autoría de un texto por sus rasgos.
+
+## Cuándo hacer una segunda pasada
+
+Por defecto, resuelve el encargo en una pasada con las comprobaciones habituales. Activa la [edición exhaustiva](references/exhaustiva.md) solo si el usuario pide esa profundidad, una segunda pasada editorial o una revisión a fondo. Si pide una sola pasada, respétala. La extensión del texto, el género, los avisos y el modo de fuentes no activan por sí solos otra lectura.
+
+La profundidad es independiente de la operación y de las fuentes. Una crítica exhaustiva sigue siendo de solo lectura. En un pulido exhaustivo conserva el orden. Mantén las mismas autorizaciones en ambas pasadas.
 
 ## Decidir qué intervención necesita cada pasaje
 

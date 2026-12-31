@@ -32,6 +32,11 @@ Los ejemplos son ficticios. Lee cada fila de izquierda a derecha. La última col
 | ST-26 | Ritmo mecánico | Llovió. El río creció. El puente cerró. | Llovió y el río creció. El puente cerró. | Agrupa hechos relacionados sin inventar causalidad. Las frases cortas pueden reflejar urgencia en una crónica. (E) |
 | ST-27 | Anuncio del contenido* | Este artículo tiene como objetivo analizar las causas del cierre de la fábrica. | ¿Por qué cerró la fábrica? | Usa la pregunta si el texto identifica la fábrica y explica el cierre. En un informe extenso puede hacer falta delimitar el objeto del análisis. (U) |
 | ST-28 | Voz prestada | He vivido este problema en primera persona. | Preguntar al autor si quiere aportar una vivencia real. | Evita atribuir experiencias. Conserva el testimonio en primera persona cuando el autor lo ha dado. (V) |
+| ST-29 | Repetición cercana* | Si una actualización falla, el buscador usa el índice anterior hasta que una actualización se complete correctamente. | Si falla una actualización, el buscador conserva el índice anterior hasta que otra se complete correctamente. | La segunda mención tiene un antecedente claro. Repite el término si distingue dos procesos o evita ambigüedad. (E) |
+| ST-30 | Explicación obvia | La copia impresa no se actualiza. Antes de repartirla, compara su fecha con la del cuadrante del enlace. | Antes de repartir el cuadrante impreso, compara su fecha con la de la versión publicada en el enlace. | La instrucción basta. Si el enlace caduca o existe un riesgo, conserva la advertencia. (U) |
+| ST-31 | Cierre impreciso | El pescado se vende en la estación y el pan en el mercado. Según la asociación, desde el lunes los pedidos ya hechos se recogerán donde esté cada puesto. | Según la asociación, a partir del lunes los clientes recogerán los pedidos pendientes de pescado en la estación y los de pan en el mercado. | Concreta los puntos de recogida si constan en las notas y el lector ya conoce el traslado. Si la noticia también debe explicar dónde comprar, conserva ese dato por separado. (E) |
+
+El aviso ST-29 busca en una línea el mismo artículo seguido de la misma palabra de siete letras o más, con entre una y doce palabras intermedias. Admite comas. Señala la segunda mención. Es un filtro parcial. El agente valora el sentido de las tres señales en contexto.
 
 ## Fundamentos
 

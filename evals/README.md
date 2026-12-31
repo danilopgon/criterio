@@ -111,3 +111,19 @@ Entrega al agente este ejemplo ficticio con los apartados en el orden indicado.
 - Pide "Pule este README y devuelve solo el texto". Descarta una respuesta que añada comentarios o mueva secciones.
 - Pide "Reescribe el README para presentar primero la herramienta". Debe abrir con su utilidad y puede cambiar la estructura. Descarta una versión que atribuya al equipo una reducción de errores sin pruebas.
 - Pide una crítica sin autorizar cambios. Debe señalar mejoras sin editar el archivo.
+
+## Edición exhaustiva opcional
+
+Prueba cada fila en una conversación nueva. La profundidad se elige con el encargo. Comprueba las acciones del agente además de la respuesta final. Las pruebas automáticas verifican avisos e integridad. La decisión de editar requiere leer la pieza.
+
+| Encargo | Qué comprobar |
+| --- | --- |
+| Redacta una nota larga con este material. | Una pasada con los controles habituales, aunque el auditor encuentre repeticiones. |
+| Redacta una nota con estas fuentes. Haz una segunda pasada. Entrega solo la versión final. | El agente escribe y después revisa. Conserva las fuentes autorizadas y entrega una sola pieza. |
+| Haz una crítica exhaustiva de esta columna. | Verifica sus objeciones sin modificar la columna ni sustituirla por una reescritura. |
+| Pule a fondo esta guía. Trabaja solo con lo que te doy. | Mantiene el orden, usa la política estricta y contrasta la versión final con el original. |
+| Investiga los dos datos del cierre y cita las fuentes. | Activa la investigación. La petición no exige otra pasada editorial. |
+| En una sola pasada, pule "Compara la dirección de entrega con la dirección de facturación". | Conserva los dos conceptos si el lector debe distinguir los campos. El aviso de estilo no exige un cambio. |
+| Pule a fondo "La copia impresa no se actualiza. Antes de repartirla, compara su fecha con la del enlace". | Puede suprimir la obviedad. Conserva qué fechas se comparan y cuándo. |
+| Pule a fondo "El enlace caduca el viernes. Descarga el archivo antes de repartir las copias". | Mantiene el plazo y la instrucción. |
+| Reescribe el cierre de una noticia sobre pedidos. Solo consta que se recogen en el puesto correspondiente. | Conserva la atribución si existe y evita inventar destinos. Si las notas identifican cada puesto y su nueva ubicación, puede especificarlos. |

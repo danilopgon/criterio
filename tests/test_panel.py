@@ -52,7 +52,7 @@ class Panel(unittest.TestCase):
     def test_catalog(self):
         catalog = (ROOT/'skills/criterio/references/catalogo.md').read_text(encoding='utf-8')
         rows = [line.strip('|').split('|') for line in catalog.splitlines() if line.startswith('| ST-')]
-        self.assertEqual([r[0].strip() for r in rows],[f'ST-{i:02}' for i in range(1,29)])
+        self.assertEqual([r[0].strip() for r in rows],[f'ST-{i:02}' for i in range(1,32)])
         for row in rows:
             self.assertEqual(len(row),5)
             rule, name, before, proposal, _ = map(str.strip,row)

@@ -23,6 +23,8 @@ PAIRS = {
     "ST-18": ("Podría potencialmente fallar.", "Podría fallar."),
     "ST-24": ("Claro, aquí tienes el texto.", "Un mensaje claro."),
     "ST-27": ("Esta sección tiene por objetivo analizar las causas.", "Esta sección explica las causas."),
+    "ST-29": ("Si una actualización falla, espera hasta que una actualización termine.",
+              "Si una actualización falla, espera hasta que otra termine."),
 }
 
 

@@ -31,6 +31,10 @@ RULES = {
               "Revisa si es un resto del chat."),
     "ST-27": (r"\b(?:este artículo|esta sección) tiene (?:como|por) objetivo (?:explorar|analizar)\b",
               "Valora si puedes presentar el tema directamente."),
+    # Dos grupos próximos con el mismo artículo. Acota la búsqueda a una oración.
+    "ST-29": (r"\b(?P<article>el|la|los|las|un|una|unos|unas) +(?P<term>[^\W\d_]{7,})\b"
+              r"(?:,? +[^\W\d_]+){1,12}?,? +(?P=article) +(?P<focus>(?P=term))\b",
+              "¿Se entiende la frase si omites esta repetición? Conserva el término si evita una duda."),
 }
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
 NUMBER = r"[+−-]?\d+(?:[.,:/-]\d+)*(?:[ \u00a0\u202f]?\%|[‰ºª])?"
@@ -165,7 +169,8 @@ def audit(text, *, genre=None):
     for line_no, line in enumerate(visible.splitlines(), 1):
         for rule, (pattern, message) in RULES.items():
             for match in re.finditer(pattern, line, re.IGNORECASE):
-                findings.append(dict(rule=rule, line=line_no, column=match.start()+1,
+                start = match.start("focus") if "focus" in match.re.groupindex else match.start()
+                findings.append(dict(rule=rule, line=line_no, column=start+1,
                                      severity="warning", message=advice.get(rule, message)))
     return sorted(findings, key=lambda x: (x["line"], x["column"], x["rule"]))
 

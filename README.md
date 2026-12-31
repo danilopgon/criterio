@@ -18,7 +18,19 @@ Después pídele al agente que revise un párrafo.
 
 > Usa Criterio para revisar el apartado de experiencia de mi portfolio. Distingue lo que hice yo de lo que hizo el equipo y conserva las cifras. Enséñame la propuesta sin modificar el archivo.
 
-Los scripts funcionan con Python 3.10 o posterior. Puedes consultar [las opciones de instalación](#instalación) y [los 28 ejemplos de edición](skills/criterio/references/catalogo.md).
+Los scripts funcionan con Python 3.10 o posterior. Puedes consultar [las opciones de instalación](#instalación) y [los 31 ejemplos de edición](skills/criterio/references/catalogo.md).
+
+## ¿Cuándo merece la pena una segunda lectura?
+
+Por defecto, Criterio trabaja en una pasada y comprueba la entrega. Para una pieza que vas a publicar puedes pedir una [edición exhaustiva](skills/criterio/references/exhaustiva.md).
+
+> Redacta la noticia con estas notas. Haz una segunda pasada y entrégame solo el texto final.
+
+En la segunda lectura, el agente contrasta el borrador con las notas, busca repeticiones y revisa el cierre. Si en un aviso lee "La copia impresa no se actualiza", puede ahorrarte esa obviedad y pasar a la instrucción.
+
+> Antes de repartir el cuadrante impreso, compara su fecha con la de la versión publicada en el enlace.
+
+La segunda pasada puede consumir más tokens. Si ya tienes un texto, puedes pedir que lo pula a fondo sin cambiar el orden. Si solo pides una crítica, el archivo queda intacto.
 
 ## ¿Hasta dónde puede llegar el editor?
 
@@ -101,7 +113,7 @@ python3 -m unittest discover -s tests -v
 
 Elige la política de `check` con `--mode strict`, `--mode editorial` o `--mode research`. En modo estricto se bloquea también el uso de `--derive`. El informe JSON identifica la política en `policy`.
 
-El auditor busca 13 indicios del [catálogo de 28 señales](skills/criterio/references/catalogo.md). Cada aviso incluye la regla, la línea y la columna. El comprobador compara los elementos protegidos de ambos archivos y cuenta las repeticiones. Ambos trabajan en local, leen UTF-8 y admiten `-` para una entrada por stdin. Con `--json`, el campo `blocked` indica si hay cambios de integridad. El informe de diferencias puede contener fragmentos privados.
+El auditor busca 14 indicios del [catálogo de 31 señales](skills/criterio/references/catalogo.md). Cada aviso incluye la regla, la línea y la columna. El comprobador compara los elementos protegidos de ambos archivos y cuenta las repeticiones. Ambos trabajan en local, leen UTF-8 y admiten `-` para una entrada por stdin. Con `--json`, el campo `blocked` indica si hay cambios de integridad. El informe de diferencias puede contener fragmentos privados.
 
 | Salida | Significado |
 | --- | --- |
