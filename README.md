@@ -4,9 +4,9 @@
 
 Criterio es una skill para escribir y revisar textos en español con Codex y Claude Code. Señala el relleno y comprueba si una edición altera cifras, citas, enlaces o código. Si le pides una columna y tus notas recogen dos posturas, te pregunta cuál defiendes.
 
-Soy Dani López González. Cuando trabajaba como periodista en RTVE, escribí sobre [la deforestación de la Amazonía](https://www.rtve.es/play/noticias/20230518/vida-selva-amazonica-experiencia-4-espanoles-peru/2446345.shtml). Para que el lector se hiciera una idea del terreno que se perdía cada año, lo comparé con la superficie de dos provincias españolas.
+Soy Dani López González. Cuando trabajaba como periodista en RTVE, abrí un [reportaje sobre la deforestación de la Amazonía](https://www.rtve.es/play/noticias/20230518/vida-selva-amazonica-experiencia-4-espanoles-peru/2446345.shtml) con una comparación del ingeniero agrónomo Carlos García. Para explicar cuánto terreno se perdía cada año, García tomó como referencia la superficie de las provincias de Málaga y Cádiz juntas.
 
-Hoy desarrollo software. Al crear Criterio quise que el agente supiera cuándo una cifra necesita una comparación así.
+Hoy desarrollo software. Al crear Criterio quise que el agente supiera cuándo una cifra necesita una comparación así y a quién atribuirla.
 
 ## Una prueba con 500 pedidos
 
