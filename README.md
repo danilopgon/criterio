@@ -1,5 +1,7 @@
 # Criterio
 
+**v0.4 beta** · [Licencia MIT](LICENSE)
+
 Criterio ayuda a Codex y Claude Code a escribir y revisar textos en español. Señala frases de relleno, comprueba qué datos cambian al editar y pregunta antes de atribuirte una opinión.
 
 Cuando escribía para RTVE sobre [la deforestación de la Amazonía](https://www.rtve.es/play/noticias/20230518/vida-selva-amazonica-experiencia-4-espanoles-peru/2446345.shtml), tenía que contar cuánto terreno se perdía cada año. Para que el lector se hiciera una idea del tamaño, comparé la superficie con la de dos provincias españolas.
@@ -8,7 +10,7 @@ Soy Dani López González. Ahora desarrollo software y he trasladado a esta skil
 
 ## Pruébalo en tu proyecto
 
-Con acceso al repositorio y Node.js, ejecuta este comando desde la raíz de tu proyecto.
+Con Node.js instalado, ejecuta este comando desde la raíz de tu proyecto.
 
 ```sh
 npx skills add danilopgon/criterio --skill criterio
@@ -78,7 +80,7 @@ Sin `--derive`, los 70 km activan el bloqueo habitual. Con la operación explíc
 
 ## Instalación
 
-Mientras el repositorio sea privado, instala desde un clon local o usa credenciales de Git con acceso de lectura. Para elegir los dos agentes desde la terminal, añade `-a codex claude-code`. Si ya tienes un clon, puedes instalar desde la raíz con `npx skills add . --skill criterio`. Los scripts requieren Python 3.10 o posterior y usan solo la biblioteca estándar.
+Para elegir los dos agentes desde la terminal, añade `-a codex claude-code`. Si ya tienes un clon, puedes instalar desde la raíz con `npx skills add . --skill criterio`. Los scripts requieren Python 3.10 o posterior y usan solo la biblioteca estándar.
 
 ## Uso
 
@@ -148,7 +150,7 @@ Prueba a cambiar en la revisión las 800 visitas por 900 sin tocar la ficha. El 
 
 ## ¿Qué tal escribe?
 
-Probamos seis encargos de redacción y cuatro de revisión en dos modelos. En 20 comparaciones a ciegas, los dos evaluadores de IA prefirieron Criterio en 8, la versión sin guía en 4 y empataron 3 textos idénticos. En las otras 5 comparaciones hubo desacuerdo. Consulta [los resultados, las limitaciones y el método](evals/resultados.md).
+Con la v0.1 probamos seis encargos de redacción y cuatro de revisión en dos modelos. En 20 comparaciones a ciegas, los dos evaluadores de IA prefirieron Criterio en 8, la versión sin guía en 4 y empataron 3 textos idénticos. En las otras 5 comparaciones hubo desacuerdo. La prueba se hizo antes de incorporar la edición exhaustiva. Consulta [los resultados, las limitaciones y el método](evals/resultados.md).
 
 ## Desarrollo
 
