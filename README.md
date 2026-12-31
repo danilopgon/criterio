@@ -2,162 +2,88 @@
 
 **v0.4 beta** · [Licencia MIT](LICENSE)
 
-Criterio ayuda a Codex y Claude Code a escribir y revisar textos en español. Señala frases de relleno, comprueba qué datos cambian al editar y pregunta antes de atribuirte una opinión.
+Criterio es una skill para escribir y revisar textos en español con Codex y Claude Code. Señala el relleno y comprueba si una edición altera cifras, citas, enlaces o código. Si le pides una columna y tus notas recogen dos posturas, te pregunta cuál defiendes.
 
-Cuando escribía para RTVE sobre [la deforestación de la Amazonía](https://www.rtve.es/play/noticias/20230518/vida-selva-amazonica-experiencia-4-espanoles-peru/2446345.shtml), tenía que contar cuánto terreno se perdía cada año. Para que el lector se hiciera una idea del tamaño, comparé la superficie con la de dos provincias españolas.
+Soy Dani López González. Cuando trabajaba como periodista en RTVE, escribí sobre [la deforestación de la Amazonía](https://www.rtve.es/play/noticias/20230518/vida-selva-amazonica-experiencia-4-espanoles-peru/2446345.shtml). Para que el lector se hiciera una idea del terreno que se perdía cada año, lo comparé con la superficie de dos provincias españolas.
 
-Soy Dani López González. Ahora desarrollo software y he trasladado a esta skill parte de lo que aprendí como periodista. Me interesa que, cuando un agente revise un texto, sepa cuándo una cifra necesita contexto, a quién atribuir una afirmación y qué frases puede ahorrarse.
+Hoy desarrollo software. Al crear Criterio quise que el agente supiera cuándo una cifra necesita una comparación así.
 
-## Pruébalo en tu proyecto
+## Una prueba con 500 pedidos
 
-Con Node.js instalado, ejecuta este comando desde la raíz de tu proyecto.
+**Borrador** · Datos ficticios
+
+> En un mundo cada vez más conectado, cabe destacar que el tiempo de importación se ha reducido de 80 a 40 segundos en la prueba con 500 pedidos. Esto marca un antes y un después.
+
+**Revisión**
+
+> En la prueba con 500 pedidos, la importación ha pasado de 80 a 40 segundos. Tarda la mitad.
+
+El auditor señala tres expresiones de relleno en el [borrador](examples/original.md). El agente las quita y añade una comparación para quien espera a que termine la importación.
+
+## Instalación
+
+Necesitas Node.js para instalar la skill y Python 3.10 o posterior para las comprobaciones locales. Ejecuta este comando desde la raíz de tu proyecto.
 
 ```sh
 npx skills add danilopgon/criterio --skill criterio
 ```
 
-Después pídele al agente que revise un párrafo.
+Para seleccionar Codex y Claude Code a la vez, añade `-a codex claude-code`. Si ya tienes un clon, puedes ejecutar `npx skills add . --skill criterio` desde su raíz.
+
+Al terminar, comprueba que `criterio` aparece en la lista de skills instaladas. Si tienes un portfolio, abre el proyecto en tu agente y prueba con este encargo.
 
 > Usa Criterio para revisar el apartado de experiencia de mi portfolio. Distingue lo que hice yo de lo que hizo el equipo y conserva las cifras. Enséñame la propuesta sin modificar el archivo.
 
-Los scripts funcionan con Python 3.10 o posterior. Puedes consultar [las opciones de instalación](#instalación) y [los 31 ejemplos de edición](skills/criterio/references/catalogo.md).
-
-## ¿Cuándo merece la pena una segunda lectura?
-
-Por defecto, Criterio trabaja en una pasada y comprueba la entrega. Para una pieza que vas a publicar puedes pedir una [edición exhaustiva](skills/criterio/references/exhaustiva.md).
-
-> Redacta la noticia con estas notas. Haz una segunda pasada y entrégame solo el texto final.
-
-En la segunda lectura, el agente contrasta el borrador con las notas, busca repeticiones y revisa el cierre. Si en un aviso lee "La copia impresa no se actualiza", puede ahorrarte esa obviedad y pasar a la instrucción.
-
-> Antes de repartir el cuadrante impreso, compara su fecha con la de la versión publicada en el enlace.
-
-La segunda pasada puede consumir más tokens. Si ya tienes un texto, puedes pedir que lo pula a fondo sin cambiar el orden. Si solo pides una crítica, el archivo queda intacto.
-
-## ¿Hasta dónde puede llegar el editor?
-
-Puedes elegir cómo trabaja Criterio con las fuentes. El modo se aplica tanto a la redacción como a la revisión.
-
-| Modo | Qué puede hacer | Ejemplo de encargo |
-| --- | --- | --- |
-| `strict` | Editar solo con lo que le entregas, sin añadir deducciones. | Acorta esta entrevista. Cíñete al original. |
-| `editorial` | Dar contexto con los datos disponibles. Es el modo predeterminado. | Pule este reportaje y explica qué distancia recorre Carmen. |
-| `research` | Consultar fuentes externas, contrastarlas y citar cada dato que incorpora. | Comprueba los datos de población con el último padrón publicado. |
-
-Una petición clara de investigación activa `research`. El agente necesita acceso a las fuentes y avisa si no consigue consultarlas. Los scripts funcionan en local y nunca navegan. Puedes consultar [cómo se contrastan las fuentes](skills/criterio/references/fuentes.md).
-
-Si aún no has elegido cómo citar, Criterio te propone atribuir el dato en la frase y enlazar ahí la fuente original. Te pregunta si prefieres otro formato, como notas al final.
-
-¿Y si tu borrador dice que la biblioteca recibió 750 visitas y la memoria municipal recoge 800? Criterio comprueba que las dos cifras correspondan a la misma sede y al mismo periodo. Si siguen sin cuadrar, te enseña ambas versiones y te pregunta antes de cambiar la tuya. Mientras tanto, sigue con el resto del texto.
-
-Lo mismo ocurre con las opiniones. Si las notas recogen dos posturas y le pides una columna, Criterio te preguntará cuál defiendes. [Agrupa las decisiones por rondas](skills/criterio/references/grilling.md) y explica qué recomienda en cada caso. Si ya lo has dejado claro, sigue adelante.
-
-## Una prueba con 500 pedidos
-
-Este ejemplo usa datos ficticios. El borrador dice lo siguiente.
-
-> En un mundo cada vez más conectado, cabe destacar que el tiempo de importación se ha reducido de 80 a 40 segundos en la prueba con 500 pedidos. Esto marca un antes y un después.
-
-El auditor señala tres expresiones. El agente puede quitar las tres y aún le queda una decisión editorial. ¿Qué supone el cambio para quien espera a que termine la importación?
-
-> En la prueba con 500 pedidos, la importación ha pasado de 80 a 40 segundos. Tarda la mitad.
-
-Si el agente cambia 500 por 50, el comprobador de integridad bloquea la revisión. Si intercambia los tiempos, los tres números siguen presentes. Para detectar ese error hay que leer la frase y contrastarla con el original.
-
-## ¿Cuánto recorre Carmen para ir al banco?
-
-Si sabemos que Carmen recorre 35 km hasta la sucursal, aún nos falta saber cómo vuelve a casa. Si la fuente confirma que a la vuelta recorre otros 35 km, podemos contar algo más.
-
-> Carmen recorre 35 km para llegar al banco y otros 35 km para volver a casa. En total, 70 km por cada visita.
-
-Puedes probarlo con este ejemplo ficticio desde la raíz del repo.
-
-```sh
-python3 skills/criterio/scripts/criterio.py check examples/trayecto.md examples/trayecto-revisado.md --derive "35 km + 35 km = 70 km" --json
-```
-
-Sin `--derive`, los 70 km activan el bloqueo habitual. Con la operación explícita, el script comprueba la suma y conserva los dos datos del original. Admite [una suma o resta de enteros con la misma unidad](skills/criterio/references/contexto.md). Corresponde al editor comprobar que ambas distancias describen los dos tramos de la misma visita.
-
-## Instalación
-
-Para elegir los dos agentes desde la terminal, añade `-a codex claude-code`. Si ya tienes un clon, puedes instalar desde la raíz con `npx skills add . --skill criterio`. Los scripts requieren Python 3.10 o posterior y usan solo la biblioteca estándar.
-
-## Uso
+## Qué puedes pedirle
 
 - Usa Criterio para revisar el README. Señala dónde pierdes el hilo y deja el archivo intacto.
 - Pule este artículo. Respeta las citas y comprueba las cifras antes de guardar.
 - Adapta estas notas a un post para quien mantiene la API. Indica qué falta por confirmar.
 - Extrae mi voz de estas tres columnas y distingue los rasgos propios de los del medio.
 
-El [género y el canal](skills/criterio/references/generos.md) se eligen por separado. Si pides llevar una columna del boletín a LinkedIn, Criterio conserva tu postura y adapta la presentación.
+Al pulir un texto, Criterio conserva el orden y propone los cambios de estructura aparte. Si le pides que lo reescriba, puede reorganizarlo. También distingue [el género del canal](skills/criterio/references/generos.md). Al adaptar una columna de un boletín a LinkedIn, mantiene tu postura aunque cambie la presentación.
 
-La skill también redacta a partir de notas. Puedes añadir una [guía del medio](skills/criterio/assets/EDITORIAL.template.md) y un [perfil privado de voz](skills/criterio/assets/VOICE.template.md) en la raíz de tu proyecto como `EDITORIAL.md` y `VOICE.md`.
+Por defecto hace una pasada. Si vas a publicar una pieza, puedes pedir una [edición exhaustiva](skills/criterio/references/exhaustiva.md).
 
-En un README, la presentación puede explicar para qué sirve el proyecto y la instalación indicar qué comando ejecutar. Criterio elige la guía de cada apartado. Si le pides pulir el texto, mantiene el orden y propone cualquier cambio de estructura aparte. Si le pides reescribirlo, puede reorganizarlo.
+> Redacta la noticia con estas notas. Haz una segunda pasada y entrégame solo el texto final.
 
-Para orientar los consejos del linter, usa el identificador de una [ficha de género](skills/criterio/references/generos.md). Por ejemplo, para revisar instrucciones en una terminal compatible con estas órdenes, ejecuta desde la raíz del repo
+En esa segunda lectura contrasta el borrador con las notas, busca repeticiones y revisa el cierre. Puede consumir más tokens.
 
-```sh
-printf '%s\n' 'Proceder a la ejecución del comando.' | python3 skills/criterio/scripts/criterio.py audit - --genre documentacion --json
-```
+### Cómo trabaja con las fuentes
 
-El género ajusta el mensaje de algunos avisos. Se mantienen los mismos hallazgos y solo los fallos de integridad bloquean una revisión. Si hay varios géneros, revisa el estilo por apartado y comprueba la integridad del documento completo.
+| Modo | Qué puede hacer | Ejemplo de encargo |
+| --- | --- | --- |
+| `strict` | Editar solo con lo que le entregas, sin añadir deducciones. | Acorta esta entrevista. Cíñete al original. |
+| `editorial` | Dar contexto con los datos disponibles. Es el modo predeterminado. | Explica cuánto tarda ahora la importación respecto a la prueba anterior. |
+| `research` | Consultar fuentes externas, contrastarlas y citar cada dato que incorpora. | Comprueba los datos de población con el último padrón publicado. |
 
-## Prueba local sin modelo
+Una petición clara de investigación activa `research`. Si el agente no puede consultar una fuente, te avisa.
 
-Desde la raíz del clon ejecuta
+Si tu borrador dice que la biblioteca recibió 750 visitas y la memoria municipal recoge 800, Criterio comprueba si ambas cifras corresponden a la misma sede y al mismo periodo. Si la discrepancia persiste, [te consulta antes de cambiar el dato](skills/criterio/references/fuentes.md#si-una-fuente-contradice-al-autor).
 
-```sh
-python3 skills/criterio/scripts/criterio.py audit examples/original.md --json
-python3 skills/criterio/scripts/criterio.py check examples/original.md examples/revision.md
-python3 -m unittest discover -s tests -v
-```
+## Qué comprueba y qué se le escapa
 
-Elige la política de `check` con `--mode strict`, `--mode editorial` o `--mode research`. En modo estricto se bloquea también el uso de `--derive`. El informe JSON identifica la política en `policy`.
+En el ejemplo de los pedidos, el control de integridad bloquea la [revisión](examples/revision.md) si cambias 500 por 50. Si inviertes los tiempos, también lo detecta. Donde antes leía "40 segundos", ahora lee "80 segundos".
 
-El auditor busca 14 indicios del [catálogo de 31 señales](skills/criterio/references/catalogo.md). Cada aviso incluye la regla, la línea y la columna. El comprobador compara los elementos protegidos de ambos archivos y cuenta las repeticiones. Ambos trabajan en local, leen UTF-8 y admiten `-` para una entrada por stdin. Con `--json`, el campo `blocked` indica si hay cambios de integridad. El informe de diferencias puede contener fragmentos privados.
+Prueba a sustituir "Tarda la mitad" por "Tarda el doble". El comprobador no detecta el error. Todas las cifras siguen en su sitio y la conclusión es falsa. Por eso el agente también tiene que [revisar el sentido](skills/criterio/references/sentido.md).
 
-| Salida | Significado |
-| --- | --- |
-| 0 | Auditoría completada, aunque haya avisos, o comprobación de integridad sin diferencias detectadas |
-| 1 | Hay una diferencia sin justificar en un elemento protegido o el cálculo falla |
-| 2 | Error de argumentos o lectura |
+Los avisos de estilo son orientativos. Solo los fallos de integridad bloquean una revisión. Puedes [repetir la prueba sin un modelo](docs/comprobaciones.md).
 
-Se comprueban cifras en dígitos, citas entre comillas simples, dobles o angulares en una o varias líneas del mismo bloque de prosa, bloques citados con `>`, enlaces habituales de Markdown, URL HTTP(S), código en línea y en bloque, metadatos iniciales y algunos marcadores de plantilla. El analizador admite Markdown sencillo. Puede fallar con HTML, citas anidadas, escapes o enlaces complejos. También se comprueba cada cifra junto a su unidad cuando el script la reconoce. Por ejemplo, pasar de 18 minutos a 18 segundos bloquea la revisión. El control admite cambiar el espacio entre cifra y unidad, pero conserva la grafía de la unidad. La lista de unidades de tiempo, distancia, masa, moneda y otras magnitudes está en `PROTECTED_UNIT` dentro del [script](skills/criterio/scripts/criterio.py).
+## Cómo evaluamos la v0.1
 
-Si dos personas tardaron 30 y 48 horas, intercambiar sus tiempos deja las mismas cantidades en el texto. El agente debe [revisar a quién corresponde cada dato](skills/criterio/references/sentido.md), además de las unidades no reconocidas, las negaciones y las relaciones de causa y efecto.
+Probamos seis encargos de redacción y cuatro de revisión en dos modelos. Los dos evaluadores de IA compararon 20 pares de textos a ciegas. Ambos prefirieron el texto con Criterio en 8 casos y el texto sin guía en 4. Hubo 3 empates entre textos idénticos y 5 desacuerdos.
 
-## Comillas
+Estos [resultados](evals/resultados.md) corresponden a la v0.1, anterior a la edición exhaustiva. No permiten evaluar la v0.4 beta.
 
-Criterio usa comillas dobles rectas (`"texto"`) al escribir y al editar. El aviso `TIP-01` señala las líneas que puede unificar. Es una [decisión de estilo](skills/criterio/references/oficio.md#comillas-en-pantalla). Puedes probarla con una copia del texto.
+## Documentación
 
-```sh
-python3 skills/criterio/scripts/criterio.py quotes original.md > revision.md
-python3 skills/criterio/scripts/criterio.py check original.md revision.md
-```
-
-El primer comando escribe el resultado en la salida estándar. Usa una ruta de destino distinta del original. El segundo admite cambiar las comillas a rectas dobles y bloquea los cambios en el contenido de la cita. Revisa a mano las citas anidadas o que atraviesan distintos bloques de Markdown.
-
-## Prueba de fuentes
-
-El ejemplo de la biblioteca usa una entidad y una ficha ficticias. Puedes probar el control documental sin conexión.
-
-```sh
-python3 skills/criterio/scripts/criterio.py check examples/fuentes-original.md examples/fuentes-revision.md --mode research --sources examples/fuentes.json --json
-```
-
-Prueba a cambiar en la revisión las 800 visitas por 900 sin tocar la ficha. El comprobador bloqueará la edición porque el pasaje ya no coincide. Si cambias también la ficha, la comprobación local puede pasar. El agente debe leer la fuente y comprobar el dato. La validación automática de fichas cubre frases añadidas con un enlace en línea.
-
-## ¿Qué tal escribe?
-
-Con la v0.1 probamos seis encargos de redacción y cuatro de revisión en dos modelos. En 20 comparaciones a ciegas, los dos evaluadores de IA prefirieron Criterio en 8, la versión sin guía en 4 y empataron 3 textos idénticos. En las otras 5 comparaciones hubo desacuerdo. La prueba se hizo antes de incorporar la edición exhaustiva. Consulta [los resultados, las limitaciones y el método](evals/resultados.md).
-
-## Desarrollo
-
-Lee [las decisiones editoriales](skills/criterio/references/oficio.md) y las [pruebas de evaluación](evals/README.md). Cada regla nueva debe incluir un ejemplo que active el aviso y otro que convenga dejar intacto. Los textos de ejemplo que contienen deliberadamente una expresión se revisan aparte.
-
-Proyecto personal de Dani López González, sin afiliación institucional con RTVE.
+- [31 ejemplos de edición](skills/criterio/references/catalogo.md) y [decisiones editoriales](skills/criterio/references/oficio.md).
+- [Cómo pregunta el agente cuando falta una decisión](skills/criterio/references/grilling.md).
+- Para personalizar la edición, guarda la [guía del medio](skills/criterio/assets/EDITORIAL.template.md) como `EDITORIAL.md` o el [perfil privado de voz](skills/criterio/assets/VOICE.template.md) como `VOICE.md` en la raíz del proyecto. Puedes usar ambos.
+- [Comandos, ejemplos y códigos de salida](docs/comprobaciones.md) y [pruebas de evaluación](evals/README.md).
 
 ## Licencia
 
 [MIT](LICENSE) para el código y los materiales originales de Criterio. Los artículos y las fuentes enlazadas pertenecen a sus respectivos titulares.
+
+Proyecto personal de Dani López González, sin afiliación institucional con RTVE.
